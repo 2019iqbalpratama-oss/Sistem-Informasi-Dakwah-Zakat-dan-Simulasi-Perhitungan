@@ -1,0 +1,688 @@
+{
+  "project": "Sakinah Zakat",
+  "description": "Kontrak REST API Resmi untuk Platform Dakwah Digital & Kalkulator Zakat Interaktif",
+  "version": "1.0.0",
+  "basePath": "/api/v1",
+  "totalEndpoints": 20,
+  "responseFormat": {
+    "description": "Seluruh endpoint wajib mengembalikan struktur JSON top-level standar.",
+    "schema": {
+      "success": "boolean",
+      "message": "string",
+      "data": "object | null"
+    }
+  },
+  "authentication": {
+    "scheme": "Bearer",
+    "format": "JWT",
+    "algorithm": "HS256",
+    "header": "Authorization: Bearer <token>",
+    "protectedEndpoints": [
+      "POST /api/v1/auth/logout",
+      "GET /api/v1/profile",
+      "PUT /api/v1/profile/password"
+    ]
+  },
+  "lockedStandards": {
+    "references": [
+      "BAZNAS RI",
+      "Fatwa MUI No. 3 Tahun 2003"
+    ],
+    "maal": {
+      "nisabEmasGram": 85,
+      "hargaEmasPerGram": 1400000,
+      "nisabTahunan": 119000000,
+      "nisabBulanan": 9916667,
+      "kadarZakat": 0.025,
+      "kadarPersen": "2.5%",
+      "rounding": "Math.round (integer IDR)"
+    },
+    "fitrah": {
+      "takaranKg": 2.5,
+      "takaranLiter": 3.5,
+      "hargaBerasPerKg": 15000,
+      "nominalPerJiwa": 37500,
+      "rounding": "Math.round (integer IDR)"
+    }
+  },
+  "routingNotes": [
+    "Daftarkan /edukasi/mustahik sebelum /edukasi/:slug pada Express 5 router.",
+    "Daftarkan /panduan/niat dan /panduan/doa sebelum /panduan/:id pada Express 5 router."
+  ],
+  "endpoints": [
+    {
+      "id": 1,
+      "group": "system",
+      "method": "GET",
+      "path": "/health",
+      "fullPath": "/api/v1/health",
+      "auth": "none",
+      "summary": "Memeriksa status kesehatan server API dan konektivitas PostgreSQL.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Layanan Sakinah Zakat berjalan normal",
+          "data": {
+            "status": "ok",
+            "database": "connected",
+            "version": "1.0.0",
+            "timestamp": "2026-12-17T14:00:00.000Z"
+          }
+        },
+        "503": {
+          "success": false,
+          "message": "Koneksi database tidak tersedia",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 2,
+      "group": "auth",
+      "method": "POST",
+      "path": "/auth/register",
+      "fullPath": "/api/v1/auth/register",
+      "auth": "none",
+      "summary": "Mendaftarkan akun pengguna baru.",
+      "requestBody": {
+        "nama": "string (required, min 3 chars)",
+        "email": "string (required, valid email, unique)",
+        "password": "string (required, min 8 chars)"
+      },
+      "responses": {
+        "201": {
+          "success": true,
+          "message": "Registrasi akun berhasil",
+          "data": {
+            "user": {
+              "id": 1,
+              "nama": "Ahmad Fauzi",
+              "email": "ahmad@example.com",
+              "createdAt": "2026-12-17T14:00:00.000Z"
+            }
+          }
+        },
+        "400": {
+          "success": false,
+          "message": "Data registrasi tidak valid",
+          "data": null
+        },
+        "409": {
+          "success": false,
+          "message": "Email sudah terdaftar",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 3,
+      "group": "auth",
+      "method": "POST",
+      "path": "/auth/login",
+      "fullPath": "/api/v1/auth/login",
+      "auth": "none",
+      "summary": "Autentikasi pengguna dan menghasilkan token Bearer JWT HS256.",
+      "requestBody": {
+        "email": "string (required)",
+        "password": "string (required)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Login berhasil",
+          "data": {
+            "tokenType": "Bearer",
+            "algorithm": "HS256",
+            "accessToken": "<jwt-token>",
+            "expiresIn": "24h",
+            "user": {
+              "id": 1,
+              "nama": "Ahmad Fauzi",
+              "email": "ahmad@example.com"
+            }
+          }
+        },
+        "401": {
+          "success": false,
+          "message": "Email atau kata sandi salah",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 4,
+      "group": "auth",
+      "method": "POST",
+      "path": "/auth/logout",
+      "fullPath": "/api/v1/auth/logout",
+      "auth": "Bearer JWT (HS256)",
+      "summary": "Mengakhiri sesi autentikasi pengguna saat ini (token revocation/blacklist).",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Logout berhasil",
+          "data": null
+        },
+        "401": {
+          "success": false,
+          "message": "Token tidak valid atau sudah kedaluwarsa",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 5,
+      "group": "profile",
+      "method": "GET",
+      "path": "/profile",
+      "fullPath": "/api/v1/profile",
+      "auth": "Bearer JWT (HS256)",
+      "summary": "Mengambil informasi profil pengguna yang sedang login.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Data profil berhasil diambil",
+          "data": {
+            "user": {
+              "id": 1,
+              "nama": "Ahmad Fauzi",
+              "email": "ahmad@example.com",
+              "createdAt": "2026-12-17T14:00:00.000Z",
+              "updatedAt": "2026-12-17T14:00:00.000Z"
+            }
+          }
+        },
+        "401": {
+          "success": false,
+          "message": "Autentikasi diperlukan",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 6,
+      "group": "profile",
+      "method": "PUT",
+      "path": "/profile/password",
+      "fullPath": "/api/v1/profile/password",
+      "auth": "Bearer JWT (HS256)",
+      "summary": "Mengubah kata sandi akun pengguna terautentikasi.",
+      "requestBody": {
+        "currentPassword": "string (required)",
+        "newPassword": "string (required, min 8 chars)",
+        "confirmNewPassword": "string (required, must match newPassword)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Kata sandi berhasil diperbarui",
+          "data": null
+        },
+        "400": {
+          "success": false,
+          "message": "Kata sandi saat ini salah atau konfirmasi tidak cocok",
+          "data": null
+        },
+        "401": {
+          "success": false,
+          "message": "Autentikasi diperlukan",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 7,
+      "group": "edukasi",
+      "method": "GET",
+      "path": "/edukasi",
+      "fullPath": "/api/v1/edukasi",
+      "auth": "none",
+      "summary": "Mengambil daftar materi dan artikel edukasi zakat.",
+      "query": {
+        "kategori": "string (optional)",
+        "page": "integer (optional, default 1)",
+        "limit": "integer (optional, default 10)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar materi edukasi berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "id": 1,
+                "slug": "pengertian-dan-hikmah-zakat",
+                "judul": "Pengertian dan Hikmah Zakat dalam Islam",
+                "kategori": "Dasar Zakat",
+                "ringkasan": "Memahami kedudukan zakat sebagai rukun Islam ketiga beserta manfaat sosialnya."
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "limit": 10,
+              "total": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "group": "edukasi",
+      "method": "GET",
+      "path": "/edukasi/mustahik",
+      "fullPath": "/api/v1/edukasi/mustahik",
+      "auth": "none",
+      "summary": "Mengambil informasi 8 golongan penerima zakat (mustahik) berdasarkan QS. At-Taubah: 60.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar 8 golongan mustahik berhasil diambil",
+          "data": {
+            "dalil": "QS. At-Taubah: 60",
+            "total": 8,
+            "items": [
+              {
+                "urutan": 1,
+                "nama": "Fakir",
+                "arab": "الفقراء",
+                "deskripsi": "Orang yang hampir tidak memiliki apa-apa sehingga tidak mampu memenuhi kebutuhan pokok hidup."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "group": "edukasi",
+      "method": "GET",
+      "path": "/edukasi/:slug",
+      "fullPath": "/api/v1/edukasi/:slug",
+      "auth": "none",
+      "summary": "Mengambil detail lengkap satu artikel edukasi berdasarkan slug.",
+      "params": {
+        "slug": "string (required)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Detail materi edukasi berhasil diambil",
+          "data": {
+            "item": {
+              "id": 1,
+              "slug": "pengertian-dan-hikmah-zakat",
+              "judul": "Pengertian dan Hikmah Zakat dalam Islam",
+              "kategori": "Dasar Zakat",
+              "konten": "Isi lengkap materi edukasi zakat...",
+              "rujukan": "QS. Al-Baqarah: 43"
+            }
+          }
+        },
+        "404": {
+          "success": false,
+          "message": "Materi edukasi tidak ditemukan",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 10,
+      "group": "panduan",
+      "method": "GET",
+      "path": "/panduan",
+      "fullPath": "/api/v1/panduan",
+      "auth": "none",
+      "summary": "Mengambil daftar panduan tata cara menunaikan zakat.",
+      "query": {
+        "jenis": "string (optional, e.g. fitrah | maal | penghasilan)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar panduan zakat berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "id": 1,
+                "judul": "Tata Cara Menunaikan Zakat Fitrah",
+                "jenis": "fitrah",
+                "ringkasan": "Langkah praktis menunaikan zakat fitrah sejak awal Ramadhan hingga sebelum shalat Idul Fitri."
+              }
+            ],
+            "total": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "group": "panduan",
+      "method": "GET",
+      "path": "/panduan/niat",
+      "fullPath": "/api/v1/panduan/niat",
+      "auth": "none",
+      "summary": "Mengambil kumpulan bacaan niat zakat (Arab, transliterasi Latin, dan terjemahan).",
+      "query": {
+        "jenis": "string (optional, e.g. fitrah | maal)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar bacaan niat zakat berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "id": 1,
+                "jenis": "fitrah",
+                "judul": "Niat Zakat Fitrah untuk Diri Sendiri",
+                "arab": "نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ نَفْسِي فَرْضًا لِلَّهِ تَعَالَى",
+                "latin": "Nawaitu an ukhrija zakatal fithri 'an nafsi fardhan lillahi ta'ala",
+                "terjemahan": "Aku niat mengeluarkan zakat fitrah untuk diriku sendiri fardhu karena Allah Ta'ala."
+              }
+            ],
+            "total": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "group": "panduan",
+      "method": "GET",
+      "path": "/panduan/doa",
+      "fullPath": "/api/v1/panduan/doa",
+      "auth": "none",
+      "summary": "Mengambil kumpulan bacaan doa saat menunaikan dan menerima zakat.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar doa zakat berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "id": 1,
+                "peruntukan": "penerima_untuk_muzaki",
+                "judul": "Doa Penerima Zakat untuk Muzaki",
+                "arab": "آجَرَكَ اللهُ فِيْمَا أَعْطَيْتَ، وَبَارَكَ فِيْمَا أَبْقَيْتَ وَجَعَلَهُ لَكَ طَهُوْرًا",
+                "latin": "Ajarakallahu fima a'thaita wa baraka fima abqaita wa ja'alahu laka thahura",
+                "terjemahan": "Semoga Allah memberikan pahala atas apa yang engkau berikan, memberkahi harta yang masih tersisa, dan menjadikannya penyuci bagimu."
+              }
+            ],
+            "total": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "group": "panduan",
+      "method": "GET",
+      "path": "/panduan/:id",
+      "fullPath": "/api/v1/panduan/:id",
+      "auth": "none",
+      "summary": "Mengambil detail satu panduan zakat berdasarkan ID.",
+      "params": {
+        "id": "integer (required)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Detail panduan zakat berhasil diambil",
+          "data": {
+            "item": {
+              "id": 1,
+              "judul": "Tata Cara Menunaikan Zakat Fitrah",
+              "jenis": "fitrah",
+              "langkah": [
+                "Memastikan jumlah tanggungan jiwa dalam keluarga",
+                "Menyiapkan 2,5 kg / 3,5 liter beras atau setara Rp37.500 per jiwa",
+                "Membaca niat dan menyerahkan kepada mustahik atau amil resmi"
+              ]
+            }
+          }
+        },
+        "404": {
+          "success": false,
+          "message": "Panduan zakat tidak ditemukan",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 14,
+      "group": "kalkulator",
+      "method": "GET",
+      "path": "/kalkulator/nisab",
+      "fullPath": "/api/v1/kalkulator/nisab",
+      "auth": "none",
+      "summary": "Mengembalikan parameter standar nisab dan konstanta zakat terkunci (BAZNAS RI & Fatwa MUI No. 3/2003).",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Standar nisab zakat berhasil diambil",
+          "data": {
+            "referensi": [
+              "BAZNAS RI",
+              "Fatwa MUI No. 3/2003"
+            ],
+            "emas": {
+              "nisabGram": 85,
+              "hargaPerGram": 1400000,
+              "nisabTahunan": 119000000,
+              "nisabBulanan": 9916667,
+              "kadar": 0.025
+            },
+            "fitrah": {
+              "takaranKg": 2.5,
+              "takaranLiter": 3.5,
+              "hargaBerasPerKg": 15000,
+              "nominalPerJiwa": 37500
+            },
+            "pembulatan": "Math.round"
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "group": "kalkulator",
+      "method": "POST",
+      "path": "/kalkulator/hitung",
+      "fullPath": "/api/v1/kalkulator/hitung",
+      "auth": "none",
+      "summary": "Menghitung kewajiban zakat (penghasilan, maal, emas, atau fitrah) menggunakan standar nisab terkunci dan pembulatan Math.round.",
+      "requestBody": {
+        "jenis": "string (required: 'penghasilan' | 'maal' | 'emas' | 'fitrah')",
+        "periode": "string (optional for penghasilan: 'bulanan' | 'tahunan', default 'bulanan')",
+        "nominal": "number (required for penghasilan/maal, >= 0, IDR)",
+        "bonusAtauLainnya": "number (optional, default 0, IDR)",
+        "hutangJatuhTempo": "number (optional, default 0, IDR)",
+        "beratEmasGram": "number (required for emas, >= 0)",
+        "jumlahJiwa": "integer (required for fitrah, >= 1)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Perhitungan zakat berhasil dilakukan",
+          "data": {
+            "jenis": "penghasilan",
+            "periode": "bulanan",
+            "dasarPerhitungan": 12000000,
+            "nisabAcuan": 9916667,
+            "kadar": 0.025,
+            "wajibZakat": true,
+            "nominalZakat": 300000,
+            "catatan": "Penghasilan telah mencapai nisab bulanan Rp9.916.667 (kadar 2,5%, dibulatkan dengan Math.round)."
+          }
+        },
+        "400": {
+          "success": false,
+          "message": "Input perhitungan zakat tidak valid",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 16,
+      "group": "faq",
+      "method": "GET",
+      "path": "/faq",
+      "fullPath": "/api/v1/faq",
+      "auth": "none",
+      "summary": "Mengambil daftar seluruh FAQ seputar hukum dan pelaksanaan zakat.",
+      "query": {
+        "kategori": "string (optional)",
+        "page": "integer (optional, default 1)",
+        "limit": "integer (optional, default 10)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar FAQ zakat berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "id": 1,
+                "kategori": "Zakat Penghasilan",
+                "pertanyaan": "Apakah penghasilan bulanan wajib dizakati jika belum mencapai nisab?",
+                "jawaban": "Apabila penghasilan belum mencapai nisab Rp9.916.667/bulan (atau Rp119.000.000/tahun), maka belum wajib zakat dan dianjurkan berinfak/sedekah.",
+                "rujukan": "Fatwa MUI No. 3 Tahun 2003"
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "limit": 10,
+              "total": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "group": "faq",
+      "method": "GET",
+      "path": "/faq/search",
+      "fullPath": "/api/v1/faq/search",
+      "auth": "none",
+      "summary": "Mencari FAQ berdasarkan kata kunci pada pertanyaan atau jawaban.",
+      "query": {
+        "q": "string (required, min 2 chars)"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Hasil pencarian FAQ berhasil diambil",
+          "data": {
+            "query": "nisab",
+            "total": 1,
+            "items": [
+              {
+                "id": 1,
+                "kategori": "Zakat Penghasilan",
+                "pertanyaan": "Berapa batas nisab zakat penghasilan saat ini?",
+                "jawaban": "Setara 85 gram emas atau Rp119.000.000 per tahun (Rp9.916.667 per bulan)."
+              }
+            ]
+          }
+        },
+        "400": {
+          "success": false,
+          "message": "Parameter pencarian 'q' wajib diisi minimal 2 karakter",
+          "data": null
+        }
+      }
+    },
+    {
+      "id": 18,
+      "group": "faq",
+      "method": "GET",
+      "path": "/faq/kategori",
+      "fullPath": "/api/v1/faq/kategori",
+      "auth": "none",
+      "summary": "Mengambil daftar kategori FAQ beserta jumlah pertanyaannya.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar kategori FAQ berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "slug": "zakat-fitrah",
+                "nama": "Zakat Fitrah",
+                "jumlah": 5
+              },
+              {
+                "slug": "zakat-penghasilan",
+                "nama": "Zakat Penghasilan",
+                "jumlah": 6
+              }
+            ],
+            "total": 2
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "group": "faq",
+      "method": "GET",
+      "path": "/faq/rujukan",
+      "fullPath": "/api/v1/faq/rujukan",
+      "auth": "none",
+      "summary": "Mengambil daftar rujukan syariah dan regulasi resmi yang digunakan dalam FAQ dan kalkulator zakat.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Daftar rujukan syariah berhasil diambil",
+          "data": {
+            "items": [
+              {
+                "id": 1,
+                "kode": "FATWA-MUI-03-2003",
+                "judul": "Fatwa MUI No. 3 Tahun 2003 tentang Zakat Penghasilan",
+                "sumber": "Majelis Ulama Indonesia"
+              },
+              {
+                "id": 2,
+                "kode": "BAZNAS-NISAB",
+                "judul": "Standar Nisab Zakat Pendapatan dan Jasa",
+                "sumber": "BAZNAS RI"
+              }
+            ],
+            "total": 2
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "group": "docs",
+      "method": "GET",
+      "path": "/docs",
+      "fullPath": "/api/v1/docs",
+      "auth": "none",
+      "summary": "Mengembalikan indeks dan metadata dokumentasi REST API Sakinah Zakat v1.",
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Dokumentasi API Sakinah Zakat v1 berhasil diambil",
+          "data": {
+            "title": "Sakinah Zakat REST API",
+            "version": "1.0.0",
+            "basePath": "/api/v1",
+            "totalEndpoints": 20,
+            "endpoints": [
+              {
+                "method": "GET",
+                "path": "/api/v1/health",
+                "auth": "none"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
