@@ -1,10 +1,10 @@
 {
   "demoAccount": {
     "email": "zahra@sakinahzakat.id",
-    "password": "Sakinah2026!",
+    "password": "Password123!",
     "user": {
       "id": 101,
-      "nama": "Zahra Aulia",
+      "nama": "Zahra Sakinah",
       "email": "zahra@sakinahzakat.id",
       "createdAt": "2026-12-01T08:00:00.000Z",
       "updatedAt": "2026-12-17T10:00:00.000Z"
@@ -38,43 +38,186 @@
       {
         "id": 1,
         "slug": "pengertian-dan-hikmah-zakat",
-        "judul": "Pengertian dan Hikmah Zakat dalam Islam",
+        "judul": "Pengertian, Kedudukan, dan Hikmah Zakat dalam Islam",
         "kategori": "Dasar Zakat",
-        "ringkasan": "Memahami kedudukan zakat sebagai rukun Islam ketiga beserta manfaat sosial dan penyucian jiwa.",
-        "rujukan": "QS. Al-Baqarah: 43",
-        "konten": "Zakat merupakan kewajiban harta bagi setiap Muslim yang telah memenuhi syarat nisab dan haul sebagai bentuk ketaatan kepada Allah SWT dan solidaritas sosial."
+        "urutan": 1,
+        "ringkasan": "Memahami hakikat zakat sebagai rukun Islam ketiga yang menyucikan harta dan jiwa serta membangun solidaritas sosial umat.",
+        "deskripsi": "Secara bahasa, zakat berarti tumbuh, berkembang, bersih, dan suci. Secara istilah fiqh, zakat adalah kewajiban mengeluarkan sebagian harta tertentu yang telah memenuhi syarat nisab dan haul untuk disalurkan kepada delapan golongan mustahik.",
+        "konten": "Zakat merupakan rukun Islam ketiga yang sejajar penyebutannya dengan shalat di puluhan ayat Al-Qur'an. Berbeda dengan infak dan sedekah sunnah, zakat memiliki ketetapan hukum wajib (fardhu 'ain), kadar tertentu (umumnya 2,5%), batas minimal harta (nisab), dan sasaran penerima yang ditetapkan secara langsung oleh Allah SWT dalam QS. At-Taubah: 60. Hikmah zakat mencakup dimensi spiritual (tazkiyatun nafs), dimensi finansial (keberkahan dan pertumbuhan harta), serta dimensi sosial (mengentaskan kemiskinan dan menjaga martabat kaum dhuafa).",
+        "isi_dalil_arab": "خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِمْ بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَاتَكَ سَكَنٌ لَهُمْ ۗ وَاللَّهُ سَمِيعٌ عَلِيمٌ",
+        "dalil_latin": "Khudz min amwalihim shadaqatan tuthahhiruhum wa tuzakkihim biha wa shalli 'alaihim, inna shalataka sakanul lahum, wallahu sami'un 'alim.",
+        "terjemahan": "Ambillah zakat dari harta mereka, guna membersihkan dan menyucikan mereka, dan berdoalah untuk mereka. Sesungguhnya doamu itu (menumbuhkan) ketenteraman jiwa bagi mereka. Allah Maha Mendengar, Maha Mengetahui.",
+        "sumber_rujukan": "QS. At-Taubah: 103 (Terjemahan Kemenag RI)",
+        "rujukan": "QS. At-Taubah: 103 (Terjemahan Kemenag RI)"
       },
       {
         "id": 2,
-        "slug": "panduan-zakat-penghasilan-dan-maal",
-        "judul": "Ketentuan Zakat Penghasilan dan Zakat Maal",
-        "kategori": "Zakat Maal",
-        "ringkasan": "Mengenal nisab 85 gram emas (Rp119.000.000/tahun atau Rp9.916.667/bulan) serta kadar 2,5% sesuai Fatwa MUI No. 3 Tahun 2003.",
-        "rujukan": "Fatwa MUI No. 3 Tahun 2003",
-        "konten": "Setiap penghasilan yang halal dan telah mencapai batas nisab wajib dikeluarkan zakatnya sebesar 2,5%."
+        "slug": "syarat-wajib-nisab-dan-haul-zakat",
+        "judul": "Syarat Wajib Zakat: Kepemilikan Penuh, Nisab, dan Haul",
+        "kategori": "Fiqh Zakat",
+        "urutan": 2,
+        "ringkasan": "Panduan memahami syarat wajib muzaki, batas minimal nisab setara 85 gram emas, dan ketentuan haul satu tahun qamariyah.",
+        "deskripsi": "Seseorang berkewajiban menunaikan zakat maal apabila memenuhi syarat: beragama Islam, merdeka, memiliki harta secara penuh (milkut tam), harta berkembang atau berpotensi berkembang, mencapai batas minimal (nisab) setara 85 gram emas murni (Rp119.000.000 per tahun), melampaui kebutuhan pokok serta utang jatuh tempo, dan telah mencapai masa kepemilikan satu tahun (haul).",
+        "konten": "Dalam fiqh zakat, nisab berfungsi sebagai indikator kecukupan ekonomi muzaki agar kewajiban zakat hanya dibebankan kepada mereka yang mampu. Standar BAZNAS RI mengacu pada nisab 85 gram emas murni (Rp1.400.000/gram), sehingga nisab tahunan ditetapkan sebesar Rp119.000.000/tahun dan nisab bulanan sebesar Rp9.916.667/bulan. Adapun syarat haul (1 tahun hijriah/qamariyah) berlaku untuk zakat maal seperti tabungan, emas, dan perniagaan, sementara zakat hasil pertanian dan zakat penghasilan dapat ditunaikan saat menerima hasil/gaji tanpa menunggu haul.",
+        "isi_dalil_arab": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ",
+        "dalil_latin": "Wa aqimush-shalata wa atuz-zakata warka'u ma'ar-raki'in.",
+        "terjemahan": "Dan laksanakanlah salat, tunaikanlah zakat, dan rukuklah beserta orang yang rukuk.",
+        "sumber_rujukan": "QS. Al-Baqarah: 43 (Terjemahan Kemenag RI) & Standar BAZNAS RI",
+        "rujukan": "QS. Al-Baqarah: 43 (Terjemahan Kemenag RI) & Standar BAZNAS RI"
       },
       {
         "id": 3,
-        "slug": "ketentuan-zakat-fitrah-ramadhan",
-        "judul": "Ketentuan Zakat Fitrah di Bulan Ramadhan",
+        "slug": "zakat-penghasilan-dan-profesi",
+        "judul": "Zakat Penghasilan dan Profesi Menurut Fatwa MUI & BAZNAS",
+        "kategori": "Zakat Penghasilan",
+        "urutan": 3,
+        "ringkasan": "Penjelasan hukum, dasar dalil, batas nisab bulanan Rp9.916.667, dan cara menghitung zakat profesi sebesar 2,5%.",
+        "deskripsi": "Zakat penghasilan (zakat profesi) adalah zakat yang dikeluarkan dari pendapatan halal hasil pekerjaan, keahlian, gaji rutin, honorarium, atau jasa profesional. Berdasarkan Fatwa MUI No. 3 Tahun 2003 dan BAZNAS RI, seluruh penghasilan halal wajib dizakati sebesar 2,5% apabila telah mencapai nisab setara 85 gram emas per tahun (Rp119.000.000/tahun) atau Rp9.916.667/bulan.",
+        "konten": "Para ulama kontemporer seperti Syaikh Yusuf al-Qaradhawi serta Majelis Ulama Indonesia melalui Fatwa MUI No. 3 Tahun 2003 menganalogikan (qiyas syabah) zakat penghasilan dengan zakat pertanian dari sisi waktu pengeluaran (saat menerima penghasilan) dan dengan zakat emas/perak dari sisi kadar (2,5%) serta nisabnya (85 gram emas). Bila penghasilan bulanan bersih mencapai atau melebihi Rp9.916.667, muzaki menunaikan 2,5% setiap bulan; sedangkan bila belum mencapai nisab, muzaki belum wajib zakat namun tetap dianjurkan berinfak atau bersedekah.",
+        "isi_dalil_arab": "يَا أَيُّهَا الَّذِينَ آمَنُوا أَنْفِقُوا مِنْ طَيِّبَاتِ مَا كَسَبْتُمْ وَمِمَّا أَخْرَجْنَا لَكُمْ مِنَ الْأَرْضِ",
+        "dalil_latin": "Ya ayyuhalladzina amanu anfiqu min thayyibati ma kasabtum wa mimma akhrajna lakum minal-ardh.",
+        "terjemahan": "Wahai orang-orang yang beriman! Infakkanlah sebagian dari hasil usahamu yang baik-baik dan sebagian dari apa yang Kami keluarkan dari bumi untukmu.",
+        "sumber_rujukan": "QS. Al-Baqarah: 267 (Terjemahan Kemenag RI) & Fatwa MUI No. 3/2003",
+        "rujukan": "QS. Al-Baqarah: 267 (Terjemahan Kemenag RI) & Fatwa MUI No. 3/2003"
+      },
+      {
+        "id": 4,
+        "slug": "zakat-maal-harta-simpanan-dan-emas",
+        "judul": "Zakat Maal: Tabungan, Investasi, dan Kepemilikan Emas 85 Gram",
+        "kategori": "Zakat Maal",
+        "urutan": 4,
+        "ringkasan": "Ketentuan perhitungan zakat atas harta simpanan, deposito, emas batangan, serta pengurangan utang jatuh tempo sebelum zakat.",
+        "deskripsi": "Zakat maal dikenakan atas harta kekayaan yang dimiliki secara penuh dan disimpan selama satu tahun (haul), meliputi tabungan, deposito, logam mulia (emas/perak), saham, reksadana, dan aset perdagangan. Total harta bersih wajib dizakati sebesar 2,5% jika mencapai nisab 85 gram emas (Rp119.000.000).",
+        "konten": "Emas murni seberat 20 dinar (setara 85 gram emas 24 karat) menjadi standar baku nisab zakat maal dalam hadis Nabi Muhammad SAW. Pada harga acuan proyek Rp1.400.000 per gram, batas nisabnya adalah Rp119.000.000. Perlu diperhatikan bahwa aset yang digunakan langsung untuk kebutuhan pokok (rumah tinggal utama dan kendaraan operasional harian) tidak masuk objek zakat maal. Sementara simpanan likuid, emas investasi, dan perhiasan simpanan yang melebihi batas wajar digabungkan dalam perhitungan harta wajib zakat.",
+        "isi_dalil_arab": "وَالَّذِينَ يَكْنِزُونَ الذَّهَبَ وَالْفِضَّةَ وَلَا يُنْفِقُونَهَا فِي سَبِيلِ اللَّهِ فَبَشِّرْهُمْ بِعَذَابٍ أَلِيمٍ",
+        "dalil_latin": "Walladzina yaknizunadz-dzahaba wal-fidhdhata wa la yunfiqunaha fi sabilillahi fa basysyirhum bi'adzabin alim.",
+        "terjemahan": "Dan orang-orang yang menyimpan emas dan perak dan tidak menginfakkannya di jalan Allah, maka berikanlah kabar gembira kepada mereka, (bahwa mereka akan mendapat) azab yang pedih.",
+        "sumber_rujukan": "QS. At-Taubah: 34 (Terjemahan Kemenag RI) & HR. Abu Dawud No. 1573",
+        "rujukan": "QS. At-Taubah: 34 (Terjemahan Kemenag RI) & HR. Abu Dawud No. 1573"
+      },
+      {
+        "id": 5,
+        "slug": "zakat-fitrah-penyucian-jiwa-ramadhan",
+        "judul": "Zakat Fitrah: Ketentuan Takaran, Waktu Pelaksanaan, dan Nilai Uang",
         "kategori": "Zakat Fitrah",
-        "ringkasan": "Takaran wajib 2,5 kg atau 3,5 liter beras per jiwa (setara Rp37.500) sebelum pelaksanaan shalat Idul Fitri.",
-        "rujukan": "HR. Bukhari & Muslim",
-        "konten": "Zakat fitrah bertujuan menyucikan orang yang berpuasa dari perbuatan sia-sia serta memberi kebahagiaan bagi fakir miskin di hari raya."
+        "urutan": 5,
+        "ringkasan": "Aturan lengkap zakat fitrah sebesar 2,5 kg / 3,5 liter beras atau setara Rp37.500 per jiwa sebelum shalat Idul Fitri.",
+        "deskripsi": "Zakat fitrah wajib ditunaikan oleh setiap muslim—baik dewasa maupun anak-anak yang masih hidup hingga terbenam matahari akhir Ramadhan—yang memiliki kelebihan kebutuhan pokok pada malam dan hari raya Idul Fitri. Besarannya adalah 1 sha' makanan pokok, yakni 2,5 kg atau 3,5 liter beras per jiwa, atau setara Rp37.500/jiwa.",
+        "konten": "Zakat fitrah memiliki dua tujuan utama sebagaimana hadis Ibnu Abbas RA: menyucikan orang yang berpuasa dari perbuatan sia-sia dan perkataan kotor, sekaligus mencukupi kebutuhan pangan kaum fakir miskin di hari raya Idul Fitri agar mereka turut merasakan kebahagiaan. Waktu paling utama (afdal) menunaikan zakat fitrah adalah sejak terbit fajar hari Idul Fitri hingga sebelum pelaksanaan shalat Id, dan boleh pula ditunaikan sejak awal bulan Ramadhan melalui amil resmi.",
+        "isi_dalil_arab": "فَرَضَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ زَكَاةَ الْفِطْرِ صَاعًا مِنْ تَمْرٍ أَوْ صَاعًا مِنْ شَعِيرٍ عَلَى الْعَبْدِ وَالْحُرِّ وَالذَّكَرِ وَالْأُنْثَى وَالصَّغِيرِ وَالْكَبِيرِ مِنَ الْمُسْلِمِينَ",
+        "dalil_latin": "Faradha Rasulullah shallallahu 'alaihi wa sallam zakatal-fithri sha'an min tamrin au sha'an min sya'irin 'alal-'abdi wal-hurri wadz-dzakari wal-untsa wash-shaghiri wal-kabiri minal-muslimin.",
+        "terjemahan": "Rasulullah SAW mewajibkan zakat fitrah sebesar satu sha' kurma atau satu sha' gandum atas setiap budak maupun orang merdeka, laki-laki maupun perempuan, anak kecil maupun orang dewasa dari kalangan kaum muslimin.",
+        "sumber_rujukan": "HR. Bukhari No. 1503 & HR. Muslim No. 984; Standar BAZNAS RI",
+        "rujukan": "HR. Bukhari No. 1503 & HR. Muslim No. 984; Standar BAZNAS RI"
       }
     ],
     "mustahik": {
       "dalil": "QS. At-Taubah: 60",
+      "dalil_utama": {
+        "surat": "QS. At-Taubah: 60",
+        "isi_dalil_arab": "إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ ۖ فَرِيضَةً مِّنَ اللَّهِ ۗ وَاللَّهُ عَلِيمٌ حَكِيمٌ",
+        "dalil_latin": "Innamash-shadaqatu lil-fuqara'i wal-masakini wal-'amilina 'alaiha wal-mu'allafati qulubuhum wa fir-riqabi wal-gharimina wa fi sabilillahi wabnis-sabil, faridhatam minallah, wallahu 'alimun hakim.",
+        "terjemahan": "Sesungguhnya zakat itu hanyalah untuk orang-orang fakir, orang miskin, amil zakat, yang dilunakkan hatinya (mualaf), untuk (memerdekakan) hamba sahaya, untuk (membebaskan) orang yang berutang, untuk jalan Allah dan untuk orang yang sedang dalam perjalanan, sebagai kewajiban dari Allah. Allah Maha Mengetahui, Mahabijaksana.",
+        "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Al-Qur'an Kemenag RI)"
+      },
       "total": 8,
       "items": [
-        { "urutan": 1, "nama": "Fakir", "arab": "الْفُقَرَاءُ", "deskripsi": "Orang yang hampir tidak memiliki apa-apa sehingga tidak mampu memenuhi kebutuhan pokok hidup." },
-        { "urutan": 2, "nama": "Miskin", "arab": "الْمَسَاكِينُ", "deskripsi": "Orang yang memiliki harta atau penghasilan, namun belum mencukupi kebutuhan dasar sehari-hari." },
-        { "urutan": 3, "nama": "Amil", "arab": "الْعَامِلُونَ عَلَيْهَا", "deskripsi": "Petugas resmi yang ditunjuk untuk menghimpun, mengelola, dan mendistribusikan dana zakat." },
-        { "urutan": 4, "nama": "Muallaf", "arab": "الْمُؤَلَّفَةُ قُلُوبُهُمْ", "deskripsi": "Orang yang baru masuk Islam atau yang hatinya perlu dikuatkan dalam keimanan." },
-        { "urutan": 5, "nama": "Riqab", "arab": "الرِّقَابُ", "deskripsi": "Upaya memerdekakan hamba sahaya atau membebaskan manusia dari penindasan." },
-        { "urutan": 6, "nama": "Gharimin", "arab": "الْغَارِمُونَ", "deskripsi": "Orang yang terlilit utang demi memenuhi kebutuhan hidup yang halal dan mendesak." },
-        { "urutan": 7, "nama": "Fi Sabilillah", "arab": "فِي سَبِيلِ اللَّهِ", "deskripsi": "Orang atau lembaga yang berjuang di jalan Allah untuk kemaslahatan dakwah dan umat." },
-        { "urutan": 8, "nama": "Ibnu Sabil", "arab": "ابْنُ السَّبِيلِ", "deskripsi": "Musafir yang kehabisan bekal dalam perjalanan yang bukan untuk kemaksiatan." }
+        {
+          "urutan": 1,
+          "slug": "mustahik-fakir",
+          "nama": "Fakir",
+          "judul": "Fakir",
+          "arab": "الْفُقَرَاءُ",
+          "isi_dalil_arab": "إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ",
+          "dalil_latin": "Innamash-shadaqatu lil-fuqara'i",
+          "terjemahan": "Sesungguhnya zakat itu hanyalah untuk orang-orang fakir...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI)",
+          "deskripsi": "Orang yang hampir tidak memiliki harta atau penghasilan sehingga tidak mampu memenuhi kebutuhan pokok sehari-hari."
+        },
+        {
+          "urutan": 2,
+          "slug": "mustahik-miskin",
+          "nama": "Miskin",
+          "judul": "Miskin",
+          "arab": "الْمَسَاكِينُ",
+          "isi_dalil_arab": "وَالْمَسَاكِينِ",
+          "dalil_latin": "Wal-masakini",
+          "terjemahan": "...orang-orang miskin...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI)",
+          "deskripsi": "Orang yang memiliki pekerjaan atau penghasilan, tetapi hasilnya belum mencukupi kebutuhan dasar yang layak."
+        },
+        {
+          "urutan": 3,
+          "slug": "mustahik-amil",
+          "nama": "Amil",
+          "judul": "Amil",
+          "arab": "الْعَامِلُونَ عَلَيْهَا",
+          "isi_dalil_arab": "وَالْعَامِلِينَ عَلَيْهَا",
+          "dalil_latin": "Wal-'amilina 'alaiha",
+          "terjemahan": "...pengurus-pengurus zakat (amil zakat)...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI) & UU No. 23/2011",
+          "deskripsi": "Pihak atau lembaga resmi yang bertugas menghimpun, mengelola, mencatat, dan menyalurkan dana zakat secara amanah."
+        },
+        {
+          "urutan": 4,
+          "slug": "mustahik-mualaf",
+          "nama": "Mualaf",
+          "judul": "Mualaf",
+          "arab": "الْمُؤَلَّفَةُ قُلُوبُهُمْ",
+          "isi_dalil_arab": "وَالْمُؤَلَّفَةِ قُلُوبُهُمْ",
+          "dalil_latin": "Wal-mu'allafati qulubuhum",
+          "terjemahan": "...para mualaf yang dibujuk/dilunakkan hatinya...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI)",
+          "deskripsi": "Orang yang baru memeluk Islam dan membutuhkan penguatan iman serta dukungan sosial-ekonomi."
+        },
+        {
+          "urutan": 5,
+          "slug": "mustahik-riqab",
+          "nama": "Riqab",
+          "judul": "Riqab",
+          "arab": "الرِّقَابُ",
+          "isi_dalil_arab": "وَفِي الرِّقَابِ",
+          "dalil_latin": "Wa fir-riqabi",
+          "terjemahan": "...untuk (memerdekakan) hamba sahaya...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI) & Fiqh Zakat BAZNAS",
+          "deskripsi": "Hamba sahaya atau korban perbudakan modern yang membutuhkan pembebasan untuk mendapatkan kemerdekaan diri."
+        },
+        {
+          "urutan": 6,
+          "slug": "mustahik-gharimin",
+          "nama": "Gharimin",
+          "judul": "Gharimin",
+          "arab": "الْغَارِمُونَ",
+          "isi_dalil_arab": "وَالْغَارِمِينَ",
+          "dalil_latin": "Wal-gharimina",
+          "terjemahan": "...untuk (membebaskan) orang yang berutang...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI)",
+          "deskripsi": "Orang yang terlilit utang untuk memenuhi kebutuhan hidup halal atau mendamaikan perselisihan, dan tidak sanggup melunasinya."
+        },
+        {
+          "urutan": 7,
+          "slug": "mustahik-fisabilillah",
+          "nama": "Fisabilillah",
+          "judul": "Fisabilillah",
+          "arab": "فِي سَبِيلِ اللَّهِ",
+          "isi_dalil_arab": "وَفِي سَبِيلِ اللَّهِ",
+          "dalil_latin": "Wa fi sabilillahi",
+          "terjemahan": "...untuk jalan Allah...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI)",
+          "deskripsi": "Pejuang di jalan Allah, termasuk kegiatan dakwah, pendidikan Islam, dan syiar agama untuk kemaslahatan umat."
+        },
+        {
+          "urutan": 8,
+          "slug": "mustahik-ibnu-sabil",
+          "nama": "Ibnu Sabil",
+          "judul": "Ibnu Sabil",
+          "arab": "ابْنُ السَّبِيلِ",
+          "isi_dalil_arab": "وَابْنِ السَّبِيلِ",
+          "dalil_latin": "Wabnis-sabil",
+          "terjemahan": "...dan untuk orang yang sedang dalam perjalanan (ibnu sabil)...",
+          "sumber_rujukan": "QS. At-Taubah: 60 (Terjemahan Kemenag RI)",
+          "deskripsi": "Musafir yang sedang melakukan perjalanan baik (bukan maksiat) dan kehabisan bekal sehingga tidak mampu melanjutkan atau pulang."
+        }
       ]
     }
   },
