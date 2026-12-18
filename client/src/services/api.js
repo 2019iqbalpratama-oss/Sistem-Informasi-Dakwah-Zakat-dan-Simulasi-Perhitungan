@@ -69,4 +69,20 @@ export const systemApi = {
   getHealth: () => api.get('/health', { skipAuthEvent: true }),
 };
 
+export const edukasiApi = {
+  getAll: (params = {}) => {
+    const cleanKategori =
+      typeof params.kategori === 'string' && params.kategori.trim().length > 0
+        ? params.kategori.trim()
+        : undefined;
+    return api.get('/edukasi', {
+      params: cleanKategori ? { kategori: cleanKategori } : undefined,
+      skipAuthEvent: true,
+    });
+  },
+  getMustahik: () => api.get('/edukasi/mustahik', { skipAuthEvent: true }),
+  getBySlug: (slug) =>
+    api.get(`/edukasi/${encodeURIComponent(String(slug || '').trim())}`, { skipAuthEvent: true }),
+};
+
 export default api;
