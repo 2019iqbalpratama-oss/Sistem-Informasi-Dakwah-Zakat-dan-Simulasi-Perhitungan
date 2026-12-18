@@ -1,0 +1,86 @@
+-- 001_initial_schema.sql
+-- Skema awal database Sakinah Zakat (Platform Dakwah Digital & Kalkulator Zakat Interaktif)
+
+CREATE TABLE IF NOT EXISTS edukasi_zakat (
+  id SERIAL PRIMARY KEY,
+  slug VARCHAR(180) NOT NULL UNIQUE,
+  judul VARCHAR(255) NOT NULL,
+  kategori VARCHAR(100) NOT NULL,
+  ringkasan TEXT NOT NULL,
+  konten TEXT NOT NULL,
+  rujukan VARCHAR(255),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS mustahik_zakat (
+  id SERIAL PRIMARY KEY,
+  urutan SMALLINT NOT NULL UNIQUE,
+  nama VARCHAR(100) NOT NULL,
+  arab VARCHAR(150) NOT NULL,
+  deskripsi TEXT NOT NULL,
+  dalil VARCHAR(150) NOT NULL DEFAULT 'QS. At-Taubah: 60',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS panduan_zakat (
+  id SERIAL PRIMARY KEY,
+  judul VARCHAR(255) NOT NULL,
+  jenis VARCHAR(50) NOT NULL,
+  ringkasan TEXT NOT NULL,
+  langkah JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS niat_zakat (
+  id SERIAL PRIMARY KEY,
+  jenis VARCHAR(50) NOT NULL,
+  judul VARCHAR(255) NOT NULL,
+  arab TEXT NOT NULL,
+  latin TEXT NOT NULL,
+  terjemahan TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS doa_zakat (
+  id SERIAL PRIMARY KEY,
+  peruntukan VARCHAR(100) NOT NULL,
+  judul VARCHAR(255) NOT NULL,
+  arab TEXT NOT NULL,
+  latin TEXT NOT NULL,
+  terjemahan TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS faq_zakat (
+  id SERIAL PRIMARY KEY,
+  kategori VARCHAR(100) NOT NULL,
+  pertanyaan TEXT NOT NULL,
+  jawaban TEXT NOT NULL,
+  rujukan VARCHAR(255),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS rujukan_syariah (
+  id SERIAL PRIMARY KEY,
+  kode VARCHAR(100) NOT NULL UNIQUE,
+  judul VARCHAR(255) NOT NULL,
+  sumber VARCHAR(150) NOT NULL,
+  deskripsi TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS simulasi_zakat (
+  id SERIAL PRIMARY KEY,
+  jenis VARCHAR(50) NOT NULL,
+  periode VARCHAR(30),
+  dasar_perhitungan BIGINT NOT NULL DEFAULT 0,
+  nisab_acuan BIGINT NOT NULL DEFAULT 0,
+  kadar NUMERIC(6, 4) NOT NULL DEFAULT 0.0250,
+  wajib_zakat BOOLEAN NOT NULL DEFAULT FALSE,
+  nominal_zakat BIGINT NOT NULL DEFAULT 0,
+  catatan TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
