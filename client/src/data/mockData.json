@@ -1,0 +1,140 @@
+{
+  "demoAccount": {
+    "email": "zahra@sakinahzakat.id",
+    "password": "Sakinah2026!",
+    "user": {
+      "id": 101,
+      "nama": "Zahra Aulia",
+      "email": "zahra@sakinahzakat.id",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-17T10:00:00.000Z"
+    }
+  },
+  "healthFallback": {
+    "status": "offline",
+    "database": "disconnected",
+    "version": "1.0.0",
+    "timestamp": "2026-12-17T14:00:00.000Z"
+  },
+  "nisab": {
+    "referensi": ["BAZNAS RI", "Fatwa MUI No. 3/2003"],
+    "emas": {
+      "nisabGram": 85,
+      "hargaPerGram": 1400000,
+      "nisabTahunan": 119000000,
+      "nisabBulanan": 9916667,
+      "kadar": 0.025
+    },
+    "fitrah": {
+      "takaranKg": 2.5,
+      "takaranLiter": 3.5,
+      "hargaBerasPerKg": 15000,
+      "nominalPerJiwa": 37500
+    },
+    "pembulatan": "Math.round"
+  },
+  "edukasi": {
+    "items": [
+      {
+        "id": 1,
+        "slug": "pengertian-dan-hikmah-zakat",
+        "judul": "Pengertian dan Hikmah Zakat dalam Islam",
+        "kategori": "Dasar Zakat",
+        "ringkasan": "Memahami kedudukan zakat sebagai rukun Islam ketiga beserta manfaat sosial dan penyucian jiwa.",
+        "rujukan": "QS. Al-Baqarah: 43",
+        "konten": "Zakat merupakan kewajiban harta bagi setiap Muslim yang telah memenuhi syarat nisab dan haul sebagai bentuk ketaatan kepada Allah SWT dan solidaritas sosial."
+      },
+      {
+        "id": 2,
+        "slug": "panduan-zakat-penghasilan-dan-maal",
+        "judul": "Ketentuan Zakat Penghasilan dan Zakat Maal",
+        "kategori": "Zakat Maal",
+        "ringkasan": "Mengenal nisab 85 gram emas (Rp119.000.000/tahun atau Rp9.916.667/bulan) serta kadar 2,5% sesuai Fatwa MUI No. 3 Tahun 2003.",
+        "rujukan": "Fatwa MUI No. 3 Tahun 2003",
+        "konten": "Setiap penghasilan yang halal dan telah mencapai batas nisab wajib dikeluarkan zakatnya sebesar 2,5%."
+      },
+      {
+        "id": 3,
+        "slug": "ketentuan-zakat-fitrah-ramadhan",
+        "judul": "Ketentuan Zakat Fitrah di Bulan Ramadhan",
+        "kategori": "Zakat Fitrah",
+        "ringkasan": "Takaran wajib 2,5 kg atau 3,5 liter beras per jiwa (setara Rp37.500) sebelum pelaksanaan shalat Idul Fitri.",
+        "rujukan": "HR. Bukhari & Muslim",
+        "konten": "Zakat fitrah bertujuan menyucikan orang yang berpuasa dari perbuatan sia-sia serta memberi kebahagiaan bagi fakir miskin di hari raya."
+      }
+    ],
+    "mustahik": {
+      "dalil": "QS. At-Taubah: 60",
+      "total": 8,
+      "items": [
+        { "urutan": 1, "nama": "Fakir", "arab": "الْفُقَرَاءُ", "deskripsi": "Orang yang hampir tidak memiliki apa-apa sehingga tidak mampu memenuhi kebutuhan pokok hidup." },
+        { "urutan": 2, "nama": "Miskin", "arab": "الْمَسَاكِينُ", "deskripsi": "Orang yang memiliki harta atau penghasilan, namun belum mencukupi kebutuhan dasar sehari-hari." },
+        { "urutan": 3, "nama": "Amil", "arab": "الْعَامِلُونَ عَلَيْهَا", "deskripsi": "Petugas resmi yang ditunjuk untuk menghimpun, mengelola, dan mendistribusikan dana zakat." },
+        { "urutan": 4, "nama": "Muallaf", "arab": "الْمُؤَلَّفَةُ قُلُوبُهُمْ", "deskripsi": "Orang yang baru masuk Islam atau yang hatinya perlu dikuatkan dalam keimanan." },
+        { "urutan": 5, "nama": "Riqab", "arab": "الرِّقَابُ", "deskripsi": "Upaya memerdekakan hamba sahaya atau membebaskan manusia dari penindasan." },
+        { "urutan": 6, "nama": "Gharimin", "arab": "الْغَارِمُونَ", "deskripsi": "Orang yang terlilit utang demi memenuhi kebutuhan hidup yang halal dan mendesak." },
+        { "urutan": 7, "nama": "Fi Sabilillah", "arab": "فِي سَبِيلِ اللَّهِ", "deskripsi": "Orang atau lembaga yang berjuang di jalan Allah untuk kemaslahatan dakwah dan umat." },
+        { "urutan": 8, "nama": "Ibnu Sabil", "arab": "ابْنُ السَّبِيلِ", "deskripsi": "Musafir yang kehabisan bekal dalam perjalanan yang bukan untuk kemaksiatan." }
+      ]
+    }
+  },
+  "panduan": {
+    "niat": [
+      {
+        "id": 1,
+        "jenis": "fitrah",
+        "judul": "Niat Zakat Fitrah untuk Diri Sendiri",
+        "arab": "نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ نَفْسِي فَرْضًا لِلَّهِ تَعَالَى",
+        "latin": "Nawaitu an ukhrija zakatal fithri 'an nafsi fardhan lillahi ta'ala",
+        "terjemahan": "Aku niat mengeluarkan zakat fitrah untuk diriku sendiri fardhu karena Allah Ta'ala."
+      },
+      {
+        "id": 2,
+        "jenis": "maal",
+        "judul": "Niat Zakat Maal / Harta",
+        "arab": "نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ مَالِي فَرْضًا لِلَّهِ تَعَالَى",
+        "latin": "Nawaitu an ukhrija zakata mali fardhan lillahi ta'ala",
+        "terjemahan": "Aku niat mengeluarkan zakat hartaku fardhu karena Allah Ta'ala."
+      }
+    ],
+    "doa": [
+      {
+        "id": 1,
+        "peruntukan": "penerima_untuk_muzaki",
+        "judul": "Doa Penerima Zakat untuk Muzaki",
+        "arab": "آجَرَكَ اللَّهُ فِيمَا أَعْطَيْتَ، وَبَارَكَ فِيمَا أَبْقَيْتَ وَجَعَلَهُ لَكَ طَهُورًا",
+        "latin": "Ajarakallahu fima a'thaita wa baraka fima abqaita wa ja'alahu laka thahura",
+        "terjemahan": "Semoga Allah memberikan pahala atas apa yang engkau berikan, memberkahi harta yang masih tersisa, dan menjadikannya penyuci bagimu."
+      }
+    ]
+  },
+  "faq": {
+    "kategori": [
+      { "slug": "zakat-fitrah", "nama": "Zakat Fitrah", "jumlah": 5 },
+      { "slug": "zakat-penghasilan", "nama": "Zakat Penghasilan", "jumlah": 6 }
+    ],
+    "items": [
+      {
+        "id": 1,
+        "kategori": "Zakat Penghasilan",
+        "pertanyaan": "Apakah penghasilan bulanan wajib dizakati jika belum mencapai nisab?",
+        "jawaban": "Apabila penghasilan belum mencapai nisab Rp9.916.667/bulan (atau Rp119.000.000/tahun), maka belum wajib zakat dan dianjurkan berinfak/sedekah.",
+        "rujukan": "Fatwa MUI No. 3 Tahun 2003"
+      }
+    ],
+    "rujukan": [
+      {
+        "id": 1,
+        "kode": "FATWA-MUI-03-2003",
+        "judul": "Fatwa MUI No. 3 Tahun 2003 tentang Zakat Penghasilan",
+        "sumber": "Majelis Ulama Indonesia"
+      },
+      {
+        "id": 2,
+        "kode": "BAZNAS-NISAB",
+        "judul": "Standar Nisab Zakat Pendapatan dan Jasa",
+        "sumber": "BAZNAS RI"
+      }
+    ]
+  }
+}
