@@ -15,6 +15,7 @@ import {
 import { sendSuccess, sendError } from './src/utils/response.js';
 import authRoutes from './src/routes/authRoutes.js';
 import profileRoutes from './src/routes/profileRoutes.js';
+import edukasiRoutes from './src/routes/edukasiRoutes.js';
 
 const app = express();
 
@@ -77,6 +78,9 @@ app.get('/api/v1/health', async (_req, res) => {
 // Modul Auth & Profil JWT HS256
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/profile', profileRoutes);
+
+// Modul Katalog Edukasi & Dakwah Fiqh (Fase 1)
+app.use('/api/v1/edukasi', edukasiRoutes);
 
 // 404 & Global Error Handler
 app.use(notFoundHandler);
