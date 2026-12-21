@@ -85,4 +85,14 @@ export const edukasiApi = {
     api.get(`/edukasi/${encodeURIComponent(String(slug || '').trim())}`, { skipAuthEvent: true }),
 };
 
+export const panduanService = {
+  getAll: (params = {}) =>
+    api.get('/panduan', {
+      params,
+      skipAuthEvent: true,
+    }),
+  getNiat: () => api.get('/panduan/niat', { skipAuthEvent: true }),
+  getDoa: () => api.get('/panduan/doa', { skipAuthEvent: true }),
+};
+
 export default api;
