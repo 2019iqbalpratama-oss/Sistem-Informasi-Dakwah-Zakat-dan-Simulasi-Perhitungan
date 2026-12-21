@@ -242,6 +242,278 @@ export const edukasiZakatData = [
   },
 ];
 
+export const panduanDoaData = [
+  // =========================================================================
+  // 4 LANGKAH TATA CARA PENYALURAN ZAKAT (audio_url: null)
+  // =========================================================================
+  {
+    slug: 'tata-cara-niat',
+    jenis: 'tata_cara',
+    sub_jenis: 'langkah_1',
+    urutan: 1,
+    judul: 'Niat Ikhlas karena Allah SWT',
+    ringkasan:
+      'Menghadirkan niat di dalam hati secara ikhlas bahwa harta yang dikeluarkan adalah kewajiban zakat karena Allah Ta`ala.',
+    deskripsi:
+      'Niat merupakan rukun utama sahnya ibadah zakat. Muzaki membedakan dengan tegas di dalam hati bahwa harta yang dipisahkan adalah zakat wajib (fitrah, maal, atau penghasilan) dan bukan sekadar sedekah biasa atau pemberian sosial.',
+    teks_arab: 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',
+    latin: 'Innamal-a`malu bin-niyyat',
+    terjemahan: 'Sesungguhnya setiap amalan itu tergantung pada niatnya.',
+    catatan_adab:
+      'Niat tempatnya di dalam hati; melafalkannya dengan lisan dianjurkan untuk membantu kekhusyukan hati sebelum menyerahkan zakat.',
+    langkah: [
+      'Menentukan jenis zakat yang akan ditunaikan (Zakat Fitrah, Zakat Maal, atau Zakat Penghasilan).',
+      'Menghadirkan keikhlasan hati semata-mata mengharap ridha Allah SWT tanpa riya atau menyakiti perasaan penerima.',
+      'Membaca lafal niat sesuai peruntukan (diri sendiri, keluarga, istri, maal, atau penghasilan).',
+    ],
+    audio_url: null,
+  },
+  {
+    slug: 'tata-cara-hitung',
+    jenis: 'tata_cara',
+    sub_jenis: 'langkah_2',
+    urutan: 2,
+    judul: 'Hitung Nisab dan Besaran Zakat',
+    ringkasan:
+      'Memastikan harta telah memenuhi syarat nisab dan haul (atau jumlah jiwa untuk fitrah) lalu menghitung kewajiban zakat secara akurat.',
+    deskripsi:
+      'Sebelum menunaikan zakat, muzaki menghitung total harta bersih (aset dikurangi utang jatuh tempo) dan membandingkannya dengan standar nisab BAZNAS RI (85 gram emas = Rp119.000.000/tahun atau Rp9.916.667/bulan) dengan kadar 2,5%, atau 2,5 kg / 3,5 liter beras (Rp37.500/jiwa) untuk zakat fitrah.',
+    teks_arab: 'وَالَّذِينَ فِي أَمْوَالِهِمْ حَقٌّ مَّعْلُومٌ',
+    latin: 'Walladzina fi amwalihim haqqum ma`lum',
+    terjemahan: 'Dan orang-orang yang dalam hartanya tersedia bagian tertentu.',
+    catatan_adab:
+      'Gunakan angka acuan resmi BAZNAS RI dan bulatkan ke bilangan bulat terdekat agar tidak mengurangi hak mustahik.',
+    langkah: [
+      'Catat seluruh penghasilan atau harta simpanan halal yang dimiliki secara penuh.',
+      'Kurangi dengan utang jatuh tempo (untuk zakat maal) atau kebutuhan pokok sesuai ketentuan.',
+      'Pastikan nominal mencapai nisab (Rp119.000.000/thn atau Rp9.916.667/bln) lalu kalikan 2,5%; untuk fitrah kalikan jumlah jiwa dengan 2,5 kg beras atau Rp37.500.',
+    ],
+    audio_url: null,
+  },
+  {
+    slug: 'tata-cara-salurkan',
+    jenis: 'tata_cara',
+    sub_jenis: 'langkah_3',
+    urutan: 3,
+    judul: 'Salurkan kepada Mustahik atau Amil Resmi',
+    ringkasan:
+      'Menyerahkan dana atau beras zakat secara tepat sasaran kepada 8 golongan mustahik atau melalui lembaga amil zakat resmi (BAZNAS/LAZ).',
+    deskripsi:
+      'Zakat wajib disalurkan hanya kepada 8 golongan yang ditetapkan dalam QS. At-Taubah: 60 (Fakir, Miskin, Amil, Mualaf, Riqab, Gharimin, Fisabilillah, Ibnu Sabil). Penyaluran melalui amil resmi (BAZNAS atau LAZ terakreditasi) sangat dianjurkan agar distribusi lebih merata, tepat sasaran, dan tercatat transparan.',
+    teks_arab: 'إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا',
+    latin: 'Innamash-shadaqatu lil-fuqara`i wal-masakini wal-`amilina `alaiha',
+    terjemahan:
+      'Sesungguhnya zakat itu hanyalah untuk orang-orang fakir, orang miskin, dan pengurus-pengurus zakat...',
+    catatan_adab:
+      'Utamakan mustahik di lingkungan terdekat (kerabat bukan tanggungan wajib dan tetangga), serta jaga kehormatan penerima tanpa merendahkan.',
+    langkah: [
+      'Pilih saluran penyaluran terpercaya: langsung kepada mustahik yang terverifikasi atau melalui BAZNAS/LAZ resmi.',
+      'Pastikan waktu penyaluran tepat (khusus zakat fitrah ditunaikan sebelum pelaksanaan shalat Idul Fitri).',
+      'Simpan bukti setor zakat (BSZ) bila menyalurkan lewat amil resmi sebagai dokumentasi ibadah dan administrasi.',
+    ],
+    audio_url: null,
+  },
+  {
+    slug: 'tata-cara-akad-doa',
+    jenis: 'tata_cara',
+    sub_jenis: 'langkah_4',
+    urutan: 4,
+    judul: 'Akad Serah Terima dan Membaca Doa',
+    ringkasan:
+      'Menyempurnakan penunaian zakat dengan ijab-qabul serah terima yang santun serta saling mendoakan keberkahan antara muzaki dan mustahik/amil.',
+    deskripsi:
+      'Setelah harta zakat diserahkan, muzaki membaca doa memohon diterimanya amal ibadah, sementara amil atau mustahik dianjurkan mendoakan muzaki agar diberi pahala atas harta yang dikeluarkan dan diberkahi harta yang masih tersisa sesuai tuntunan QS. At-Taubah: 103 dan sunnah Nabi SAW.',
+    teks_arab: 'وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَاتَكَ سَكَنٌ لَهُمْ',
+    latin: 'Wa shalli `alaihim, inna shalataka sakanul lahum',
+    terjemahan:
+      'Dan berdoalah untuk mereka. Sesungguhnya doamu itu (menumbuhkan) ketenteraman jiwa bagi mereka.',
+    catatan_adab:
+      'Sampaikan dengan wajah ramah dan tutur kata lembut; hindari mengungkit-ungkit pemberian (al-mann) agar pahala zakat tetap sempurna.',
+    langkah: [
+      'Serahkan zakat dengan tangan kanan sambil menyampaikan maksud penunaian zakat secara santun.',
+      'Muzaki membaca doa agar amal zakatnya diterima Allah SWT (QS. Al-Baqarah: 127).',
+      'Amil atau penerima mendoakan keberkahan dan penyucian harta bagi muzaki.',
+    ],
+    audio_url: null,
+  },
+
+  // =========================================================================
+  // 5 BACAAN NIAT ZAKAT (dengan 5 path audio /audio/niat-*.mp3)
+  // =========================================================================
+  {
+    slug: 'niat-zakat-fitrah-diri',
+    jenis: 'niat',
+    sub_jenis: 'fitrah',
+    urutan: 1,
+    judul: 'Niat Zakat Fitrah untuk Diri Sendiri',
+    ringkasan:
+      'Bacaan niat menunaikan zakat fitrah wajib bagi diri sendiri di bulan Ramadhan hingga sebelum shalat Idul Fitri.',
+    deskripsi:
+      'Dibaca oleh seorang muslim ketika memisahkan atau menyerahkan zakat fitrah sebesar 2,5 kg / 3,5 liter beras (atau setara Rp37.500) untuk kewajiban dirinya sendiri.',
+    teks_arab:
+      'نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ نَفْسِي فَرْضًا لِلَّهِ تَعَالَى',
+    latin:
+      'Nawaitu an ukhrija zakatal-fithri `an nafsi fardhan lillahi ta`ala.',
+    terjemahan:
+      'Aku niat mengeluarkan zakat fitrah untuk diriku sendiri, fardhu karena Allah Ta`ala.',
+    catatan_adab:
+      'Dihadapkan dalam hati saat memisahkan zakat atau tepat saat menyerahkannya kepada amil/mustahik.',
+    langkah: [],
+    audio_url: '/audio/niat-zakat-fitrah-diri.mp3',
+  },
+  {
+    slug: 'niat-zakat-fitrah-keluarga',
+    jenis: 'niat',
+    sub_jenis: 'fitrah',
+    urutan: 2,
+    judul: 'Niat Zakat Fitrah untuk Diri Sendiri dan Seluruh Keluarga',
+    ringkasan:
+      'Bacaan niat kepala keluarga saat menunaikan zakat fitrah sekaligus untuk dirinya dan seluruh anggota keluarga yang menjadi tanggungannya.',
+    deskripsi:
+      'Dibaca oleh kepala keluarga yang menunaikan zakat fitrah untuk dirinya sendiri beserta istri, anak-anak, dan anggota keluarga lain yang nafkahnya menjadi tanggung jawabnya.',
+    teks_arab:
+      'نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنِّي وَعَنْ جَمِيعِ مَا يَلْزَمُنِي نَفَقَاتُهُمْ شَرْعًا فَرْضًا لِلَّهِ تَعَالَى',
+    latin:
+      'Nawaitu an ukhrija zakatal-fithri `anni wa `an jami`i ma yalzamuni nafaqatuhum syar`an fardhan lillahi ta`ala.',
+    terjemahan:
+      'Aku niat mengeluarkan zakat fitrah untuk diriku dan untuk seluruh orang yang nafkahnya menjadi tanggunganku secara syariat, fardhu karena Allah Ta`ala.',
+    catatan_adab:
+      'Pastikan jumlah jiwa yang dihitung mencakup seluruh anggota keluarga yang hidup pada malam Idul Fitri.',
+    langkah: [],
+    audio_url: '/audio/niat-zakat-fitrah-keluarga.mp3',
+  },
+  {
+    slug: 'niat-zakat-fitrah-istri',
+    jenis: 'niat',
+    sub_jenis: 'fitrah',
+    urutan: 3,
+    judul: 'Niat Zakat Fitrah untuk Istri',
+    ringkasan:
+      'Bacaan niat suami ketika menunaikan kewajiban zakat fitrah khusus untuk istrinya.',
+    deskripsi:
+      'Dibaca oleh suami apabila menunaikan zakat fitrah istrinya secara terpisah dari niat diri sendiri atau anggota keluarga lainnya.',
+    teks_arab:
+      'نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ زَوْجَتِي فَرْضًا لِلَّهِ تَعَالَى',
+    latin:
+      'Nawaitu an ukhrija zakatal-fithri `an zaujati fardhan lillahi ta`ala.',
+    terjemahan:
+      'Aku niat mengeluarkan zakat fitrah untuk istriku, fardhu karena Allah Ta`ala.',
+    catatan_adab:
+      'Suami berkewajiban menanggung nafkah dan zakat fitrah istri selama dalam ikatan pernikahan yang sah.',
+    langkah: [],
+    audio_url: '/audio/niat-zakat-fitrah-istri.mp3',
+  },
+  {
+    slug: 'niat-zakat-maal',
+    jenis: 'niat',
+    sub_jenis: 'maal',
+    urutan: 4,
+    judul: 'Niat Zakat Maal (Harta Simpanan & Emas)',
+    ringkasan:
+      'Bacaan niat saat mengeluarkan zakat harta (tabungan, emas, investasi, atau perniagaan) sebesar 2,5% yang telah mencapai nisab dan haul.',
+    deskripsi:
+      'Dibaca oleh muzaki ketika menyisihkan atau menyerahkan zakat maal atas harta yang telah mencapai nisab 85 gram emas (Rp119.000.000) dan tersimpan selama 1 tahun qamariyah (haul).',
+    teks_arab:
+      'نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ مَالِي فَرْضًا لِلَّهِ تَعَالَى',
+    latin:
+      'Nawaitu an ukhrija zakata mali fardhan lillahi ta`ala.',
+    terjemahan:
+      'Aku niat mengeluarkan zakat hartaku, fardhu karena Allah Ta`ala.',
+    catatan_adab:
+      'Sebaiknya disertai pencatatan tanggal haul agar penunaian zakat maal di tahun berikutnya tertib tepat waktu.',
+    langkah: [],
+    audio_url: '/audio/niat-zakat-maal.mp3',
+  },
+  {
+    slug: 'niat-zakat-penghasilan',
+    jenis: 'niat',
+    sub_jenis: 'penghasilan',
+    urutan: 5,
+    judul: 'Niat Zakat Penghasilan / Profesi',
+    ringkasan:
+      'Bacaan niat menunaikan zakat 2,5% dari penghasilan rutin atau profesi yang telah mencapai nisab bulanan Rp9.916.667.',
+    deskripsi:
+      'Dibaca oleh pekerja, karyawan, atau profesional saat mengeluarkan zakat penghasilan (profesi) setiap menerima gaji bulanan atau penghasilan tahunan sesuai Fatwa MUI No. 3 Tahun 2003.',
+    teks_arab:
+      'نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ كَسْبِي وَمَالِي فَرْضًا لِلَّهِ تَعَالَى',
+    latin:
+      'Nawaitu an ukhrija zakata kasbi wa mali fardhan lillahi ta`ala.',
+    terjemahan:
+      'Aku niat mengeluarkan zakat penghasilan dan hartaku, fardhu karena Allah Ta`ala.',
+    catatan_adab:
+      'Dapat ditunaikan setiap bulan saat gajian begitu penghasilan bersih mencapai nisab Rp9.916.667/bulan.',
+    langkah: [],
+    audio_url: '/audio/niat-zakat-penghasilan.mp3',
+  },
+
+  // =========================================================================
+  // 3 BACAAN DOA ZAKAT (dengan 3 path audio /audio/doa-*.mp3)
+  // =========================================================================
+  {
+    slug: 'doa-muzaki',
+    jenis: 'doa',
+    sub_jenis: 'muzaki',
+    urutan: 1,
+    judul: 'Doa Muzaki Saat Menunaikan Zakat',
+    ringkasan:
+      'Doa yang dibaca oleh pemberi zakat (muzaki) agar ibadah zakat yang ditunaikan diterima oleh Allah SWT.',
+    deskripsi:
+      'Doa ma`tsur dari QS. Al-Baqarah: 127 yang dianjurkan dibaca oleh muzaki ketika menyerahkan zakatnya, memohon agar amal ibadahnya diterima dengan penuh keikhlasan.',
+    teks_arab:
+      'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',
+    latin:
+      'Rabbana taqabbal minna innaka antas-sami`ul-`alim.',
+    terjemahan:
+      'Ya Tuhan kami, terimalah (amal) dari kami. Sungguh, Engkaulah Yang Maha Mendengar, Maha Mengetahui.',
+    catatan_adab:
+      'Dibaca dengan penuh kerendahan hati setelah menyerahkan zakat, disertai keyakinan bahwa harta tidak berkurang karena zakat.',
+    langkah: [],
+    audio_url: '/audio/doa-muzaki.mp3',
+  },
+  {
+    slug: 'doa-mustahik',
+    jenis: 'doa',
+    sub_jenis: 'penerima_untuk_muzaki',
+    urutan: 2,
+    judul: 'Doa Penerima Zakat (Mustahik) untuk Muzaki',
+    ringkasan:
+      'Doa yang dianjurkan dibaca oleh penerima zakat atau amil untuk mendoakan pahala, keberkahan, dan penyucian harta bagi muzaki.',
+    deskripsi:
+      'Doa populer yang diriwayatkan dalam kitab Al-Adzkar karya Imam An-Nawawi, diucapkan oleh mustahik atau petugas amil saat menerima zakat dari muzaki.',
+    teks_arab:
+      'آجَرَكَ اللَّهُ فِيمَا أَعْطَيْتَ، وَبَارَكَ فِيمَا أَبْقَيْتَ، وَجَعَلَهُ لَكَ طَهُورًا',
+    latin:
+      'Ajarakallahu fima a`thaita, wa baraka fima abqaita, wa ja`alahu laka thahura.',
+    terjemahan:
+      'Semoga Allah memberikan pahala atas apa yang engkau berikan, memberkahi harta yang masih tersisa, dan menjadikannya penyuci bagimu.',
+    catatan_adab:
+      'Amil atau penerima zakat dianjurkan melafalkan doa ini dengan jelas agar menumbuhkan ketenteraman hati muzaki (QS. At-Taubah: 103).',
+    langkah: [],
+    audio_url: '/audio/doa-mustahik.mp3',
+  },
+  {
+    slug: 'doa-keberkahan-nabawi',
+    jenis: 'doa',
+    sub_jenis: 'nabawi',
+    urutan: 3,
+    judul: 'Doa Keberkahan Nabawi untuk Pemberi Zakat',
+    ringkasan:
+      'Doa langsung yang dicontohkan Rasulullah SAW (HR. Bukhari & Muslim) ketika menerima zakat dari para sahabat.',
+    deskripsi:
+      'Ketika Abdullah bin Abi Aufa menyerahkan zakat kaumnya kepada Nabi SAW, beliau mendoakan mereka dengan lafal doa keberkahan dan rahmat bagi keluarga pemberi zakat (HR. Bukhari No. 1497 & Muslim No. 1078).',
+    teks_arab:
+      'اللَّهُمَّ صَلِّ عَلَى آلِ فُلَانٍ وَبَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ',
+    latin:
+      'Allahumma shalli `ala ali fulan wa barik lahum fima razaqtahum.',
+    terjemahan:
+      'Ya Allah, limpahkanlah rahmat (kasih sayang) kepada keluarga Fulan (sebut nama muzaki) dan berkahilah rezeki yang telah Engkau karuniakan kepada mereka.',
+    catatan_adab:
+      'Ganti kata "Fulan" dengan nama muzaki atau keluarganya saat mendoakan secara langsung.',
+    langkah: [],
+    audio_url: '/audio/doa-keberkahan-nabawi.mp3',
+  },
+];
+
 export const demoUserData = {
   nama: 'Zahra Sakinah',
   email: 'zahra@sakinahzakat.id',

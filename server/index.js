@@ -16,6 +16,7 @@ import { sendSuccess, sendError } from './src/utils/response.js';
 import authRoutes from './src/routes/authRoutes.js';
 import profileRoutes from './src/routes/profileRoutes.js';
 import edukasiRoutes from './src/routes/edukasiRoutes.js';
+import panduanRoutes from './src/routes/panduanRoutes.js';
 
 const app = express();
 
@@ -81,6 +82,9 @@ app.use('/api/v1/profile', profileRoutes);
 
 // Modul Katalog Edukasi & Dakwah Fiqh (Fase 1)
 app.use('/api/v1/edukasi', edukasiRoutes);
+
+// Modul Panduan Ibadah, Niat & Kumpulan Doa Zakat (Fase 2)
+app.use('/api/v1/panduan', panduanRoutes);
 
 // 404 & Global Error Handler
 app.use(notFoundHandler);
