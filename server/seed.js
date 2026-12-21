@@ -1,6 +1,10 @@
 import './src/config/env.js';
 import pool from './src/config/database.js';
-import { edukasiZakatData, demoUserData } from './src/data/seedData.js';
+import {
+  edukasiZakatData,
+  panduanDoaData,
+  demoUserData,
+} from './src/data/seedData.js';
 import { hashPassword } from './src/utils/auth.js';
 
 async function seedDatabase() {
@@ -57,6 +61,57 @@ async function seedDatabase() {
       );
     }
 
+    for (const item of panduanDoaData) {
+      await client.query(
+        `INSERT INTO panduan_doa (
+          slug,
+          jenis,
+          sub_jenis,
+          urutan,
+          judul,
+          ringkasan,
+          deskripsi,
+          teks_arab,
+          latin,
+          terjemahan,
+          catatan_adab,
+          langkah,
+          audio_url,
+          updated_at
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb, $13, NOW())
+        ON CONFLICT (slug) DO UPDATE SET
+          jenis = EXCLUDED.jenis,
+          sub_jenis = EXCLUDED.sub_jenis,
+          urutan = EXCLUDED.urutan,
+          judul = EXCLUDED.judul,
+          ringkasan = EXCLUDED.ringkasan,
+          deskripsi = EXCLUDED.deskripsi,
+          teks_arab = EXCLUDED.teks_arab,
+          latin = EXCLUDED.latin,
+          terjemahan = EXCLUDED.terjemahan,
+          catatan_adab = EXCLUDED.catatan_adab,
+          langkah = EXCLUDED.langkah,
+          audio_url = EXCLUDED.audio_url,
+          updated_at = NOW()`,
+        [
+          item.slug,
+          item.jenis,
+          item.sub_jenis,
+          item.urutan,
+          item.judul,
+          item.ringkasan,
+          item.deskripsi,
+          item.teks_arab,
+          item.latin,
+          item.terjemahan,
+          item.catatan_adab,
+          JSON.stringify(item.langkah || []),
+          item.audio_url,
+        ]
+      );
+    }
+
     const demoPasswordHash = await hashPassword(demoUserData.password);
     await client.query(
       `INSERT INTO users (nama, email, password_hash, role, updated_at)
@@ -76,10 +131,22 @@ async function seedDatabase() {
     const { rows: mustahikCount } = await client.query(
       "SELECT COUNT(*)::int AS total FROM edukasi_zakat WHERE LOWER(kategori) = 'mustahik'"
     );
+    const { rows: panduanCount } = await client.query(
+      `SELECT
+        COUNT(*)::int AS total,
+        COUNT(*) FILTER (WHERE jenis = 'tata_cara')::int AS tata_cara,
+        COUNT(*) FILTER (WHERE jenis = 'niat')::int AS niat,
+        COUNT(*) FILTER (WHERE jenis = 'doa')::int AS doa,
+        COUNT(*) FILTER (WHERE audio_url IS NOT NULL)::int AS audio_total
+       FROM panduan_doa`
+    );
 
     console.log(
       `[Seed] Berhasil menyemai ${edukasiCount[0].total} baris edukasi_zakat ` +
-        `(${edukasiCount[0].total - mustahikCount[0].total} ensiklopedia + ${mustahikCount[0].total} mustahik) ` +
+        `(${edukasiCount[0].total - mustahikCount[0].total} ensiklopedia + ${mustahikCount[0].total} mustahik), ` +
+        `${panduanCount[0].total} baris panduan_doa ` +
+        `(${panduanCount[0].tata_cara} tata_cara + ${panduanCount[0].niat} niat + ${panduanCount[0].doa} doa, ` +
+        `${panduanCount[0].audio_total} audio_url), ` +
         `dan 1 akun demo (${demoUserData.email}).`
     );
   } catch (err) {
