@@ -1,5 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LoaderCircle, Pause, Play, RotateCcw, Square } from 'lucide-react';
+
+// Koordinator global agar hanya 1 kartu audio/TTS yang aktif dalam satu waktu (anti-overlap)
+let activeStopCallback = null;
+
+function claimPlayback(stopCallback) {
+  if (activeStopCallback && activeStopCallback !== stopCallback) {
+    activeStopCallback();
+  }
+  activeStopCallback = stopCallback;
+}
+
+function releasePlayback(stopCallback) {
+  if (activeStopCallback === stopCallback) {
+    activeStopCallback = null;
+  }
+}
 
 function chooseVoice(voices) {
   return (
@@ -15,9 +31,10 @@ export default function AudioDoaPlayer({ audioUrl, text = '' }) {
   const [status, setStatus] = useState('idle');
   const [statusMessage, setStatusMessage] = useState('');
 
-  const clearAudio = (audio = audioRef.current) => {
+  const clearAudio = useCallback((audio = audioRef.current) => {
     if (!audio) return;
     audio.pause();
+    audio.currentTime = 0;
     audio.oncanplay = null;
     audio.onended = null;
     audio.onerror = null;
@@ -26,7 +43,22 @@ export default function AudioDoaPlayer({ audioUrl, text = '' }) {
     audio.removeAttribute('src');
     audio.load();
     if (audioRef.current === audio) audioRef.current = null;
-  };
+  }, []);
+
+  const stopPlayback = useCallback(() => {
+    clearAudio();
+    if (typeof window !== 'undefined' && window.speechSynthesis && utteranceRef.current) {
+      window.speechSynthesis.cancel();
+    }
+    if (utteranceRef.current) {
+      utteranceRef.current.onstart = null;
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+    }
+    setStatus('idle');
+    setStatusMessage('');
+  }, [clearAudio]);
 
   const startSpeech = (failedAudio = null) => {
     if (failedAudio) clearAudio(failedAudio);
@@ -57,11 +89,13 @@ export default function AudioDoaPlayer({ audioUrl, text = '' }) {
     };
     utterance.onend = () => {
       utteranceRef.current = null;
+      releasePlayback(stopPlayback);
       setStatus('idle');
       setStatusMessage('');
     };
     utterance.onerror = () => {
       utteranceRef.current = null;
+      releasePlayback(stopPlayback);
       setStatus('error');
       setStatusMessage('Pembaca suara browser gagal membacakan teks ini.');
     };
@@ -72,12 +106,15 @@ export default function AudioDoaPlayer({ audioUrl, text = '' }) {
       synthesis.speak(utterance);
     } catch {
       utteranceRef.current = null;
+      releasePlayback(stopPlayback);
       setStatus('error');
       setStatusMessage('Browser gagal memulai pembaca suara.');
     }
   };
 
   const handlePlay = async () => {
+    claimPlayback(stopPlayback);
+
     if (status === 'paused') {
       if (audioRef.current) {
         try {
@@ -109,6 +146,7 @@ export default function AudioDoaPlayer({ audioUrl, text = '' }) {
     audioRef.current = audio;
     audio.onended = () => {
       audioRef.current = null;
+      releasePlayback(stopPlayback);
       setStatus('idle');
       setStatusMessage('');
     };
@@ -137,28 +175,25 @@ export default function AudioDoaPlayer({ audioUrl, text = '' }) {
   };
 
   const handleStop = () => {
-    clearAudio();
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
-    utteranceRef.current = null;
-    setStatus('idle');
-    setStatusMessage('');
+    releasePlayback(stopPlayback);
+    stopPlayback();
   };
 
   useEffect(
     () => () => {
+      releasePlayback(stopPlayback);
       clearAudio();
-      if (typeof window !== 'undefined' && window.speechSynthesis) {
+      if (typeof window !== 'undefined' && window.speechSynthesis && utteranceRef.current) {
         window.speechSynthesis.cancel();
       }
       if (utteranceRef.current) {
         utteranceRef.current.onstart = null;
         utteranceRef.current.onend = null;
         utteranceRef.current.onerror = null;
+        utteranceRef.current = null;
       }
     },
-    []
+    [clearAudio, stopPlayback]
   );
 
   return (
