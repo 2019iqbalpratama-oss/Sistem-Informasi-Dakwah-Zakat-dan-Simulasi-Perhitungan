@@ -4,6 +4,8 @@ import {
   edukasiZakatData,
   panduanDoaData,
   masterNisabData,
+  faqZakatData,
+  rujukanFiqhData,
   demoUserData,
 } from './src/data/seedData.js';
 import { hashPassword } from './src/utils/auth.js';
@@ -143,6 +145,76 @@ async function seedDatabase() {
       );
     }
 
+    for (const item of faqZakatData) {
+      await client.query(
+        `INSERT INTO faq_zakat (
+          slug,
+          kategori,
+          kategori_slug,
+          urutan,
+          pertanyaan,
+          jawaban,
+          rujukan_dalil,
+          rujukan,
+          updated_at
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+        ON CONFLICT (slug) DO UPDATE SET
+          kategori = EXCLUDED.kategori,
+          kategori_slug = EXCLUDED.kategori_slug,
+          urutan = EXCLUDED.urutan,
+          pertanyaan = EXCLUDED.pertanyaan,
+          jawaban = EXCLUDED.jawaban,
+          rujukan_dalil = EXCLUDED.rujukan_dalil,
+          rujukan = EXCLUDED.rujukan,
+          updated_at = NOW()`,
+        [
+          item.slug,
+          item.kategori,
+          item.kategori_slug,
+          item.urutan,
+          item.pertanyaan,
+          item.jawaban,
+          item.rujukan_dalil,
+          item.rujukan_dalil,
+        ]
+      );
+    }
+
+    for (const item of rujukanFiqhData) {
+      await client.query(
+        `INSERT INTO rujukan_syariah (
+          kode,
+          judul,
+          sumber,
+          kategori,
+          penulis,
+          tahun,
+          deskripsi,
+          urutan
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        ON CONFLICT (kode) DO UPDATE SET
+          judul = EXCLUDED.judul,
+          sumber = EXCLUDED.sumber,
+          kategori = EXCLUDED.kategori,
+          penulis = EXCLUDED.penulis,
+          tahun = EXCLUDED.tahun,
+          deskripsi = EXCLUDED.deskripsi,
+          urutan = EXCLUDED.urutan`,
+        [
+          item.kode,
+          item.judul,
+          item.sumber,
+          item.kategori,
+          item.penulis,
+          item.tahun,
+          item.deskripsi,
+          item.urutan,
+        ]
+      );
+    }
+
     const demoPasswordHash = await hashPassword(demoUserData.password);
     await client.query(
       `INSERT INTO users (nama, email, password_hash, role, updated_at)
@@ -175,6 +247,12 @@ async function seedDatabase() {
     const { rows: nisabCount } = await client.query(
       'SELECT COUNT(*)::int AS total FROM master_nisab'
     );
+    const { rows: faqCount } = await client.query(
+      'SELECT COUNT(*)::int AS total FROM faq_zakat'
+    );
+    const { rows: rujukanCount } = await client.query(
+      'SELECT COUNT(*)::int AS total FROM rujukan_syariah'
+    );
 
     console.log(
       `[Seed] Berhasil menyemai ${edukasiCount[0].total} baris edukasi_zakat ` +
@@ -183,6 +261,8 @@ async function seedDatabase() {
         `(${panduanCount[0].tata_cara} tata_cara + ${panduanCount[0].niat} niat + ${panduanCount[0].doa} doa, ` +
         `${panduanCount[0].audio_total} audio_url), ` +
         `${nisabCount[0].total} baris master_nisab, ` +
+        `${faqCount[0].total} baris faq_zakat, ` +
+        `${rujukanCount[0].total} baris rujukan_syariah, ` +
         `dan 1 akun demo (${demoUserData.email}).`
     );
   } catch (err) {

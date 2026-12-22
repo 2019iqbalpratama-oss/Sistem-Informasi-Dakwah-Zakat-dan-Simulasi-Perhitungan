@@ -535,6 +535,335 @@ export const masterNisabData = [
   },
 ];
 
+export const faqZakatData = [
+  // =========================================================================
+  // 1. ZAKAT PROFESI (6 Pertanyaan)
+  // =========================================================================
+  {
+    slug: 'faq-profesi-gaji-belum-nisab',
+    kategori: 'Zakat Profesi',
+    kategori_slug: 'zakat-profesi',
+    urutan: 1,
+    pertanyaan: 'Apakah gaji bulanan wajib dizakati jika belum mencapai nisab?',
+    jawaban:
+      'Apabila penghasilan bulanan belum mencapai nisab setara 85 gram emas per tahun (Rp119.000.000/tahun atau Rp9.916.667/bulan pada acuan emas Rp1.400.000/gram), maka penghasilan tersebut belum wajib zakat profesi. Meski demikian, muzaki tetap sangat dianjurkan menunaikan infak atau sedekah sesuai kemampuan.',
+    rujukan_dalil: 'Fatwa MUI No. 3 Tahun 2003 & SK Ketua BAZNAS RI',
+  },
+  {
+    slug: 'faq-profesi-thr-dan-bonus',
+    kategori: 'Zakat Profesi',
+    kategori_slug: 'zakat-profesi',
+    urutan: 2,
+    pertanyaan: 'Apakah THR, bonus tahunan, dan insentif kerja wajib dikenai zakat?',
+    jawaban:
+      'Ya. Tunjangan Hari Raya (THR), bonus tahunan, komisi, dan insentif kinerja termasuk bagian dari pendapatan profesi yang halal. Cara menghitungnya adalah menggabungkan gaji pokok dengan THR atau bonus pada bulan diterima; apabila total penghasilan bersih mencapai nisab Rp9.916.667/bulan (atau Rp119.000.000/tahun), maka dikeluarkan zakat sebesar 2,5%.',
+    rujukan_dalil: 'QS. Al-Baqarah: 267 & Fatwa MUI No. 3 Tahun 2003',
+  },
+  {
+    slug: 'faq-profesi-bruto-vs-neto',
+    kategori: 'Zakat Profesi',
+    kategori_slug: 'zakat-profesi',
+    urutan: 3,
+    pertanyaan: 'Zakat penghasilan dihitung dari gaji kotor (bruto) atau gaji bersih (neto)?',
+    jawaban:
+      'Menurut Fatwa MUI No. 3 Tahun 2003 dan PMA No. 52 Tahun 2014, zakat penghasilan boleh dihitung langsung dari pendapatan bruto jika sudah mencapai nisab, atau dari pendapatan neto setelah dikurangi kebutuhan pokok (al-hajat al-ashliyah) dan utang jatuh tempo. Metode neto lebih meringankan keluarga dengan tanggungan besar, sedangkan metode bruto lebih utama bagi yang lapang rezekinya.',
+    rujukan_dalil: 'Fatwa MUI No. 3/2003, PMA No. 52/2014 & Fiqh az-Zakah (Al-Qaradhawi)',
+  },
+  {
+    slug: 'faq-profesi-freelancer-content-creator',
+    kategori: 'Zakat Profesi',
+    kategori_slug: 'zakat-profesi',
+    urutan: 4,
+    pertanyaan: 'Bagaimana perhitungan zakat untuk freelancer, konsultan, atau content creator?',
+    jawaban:
+      'Pekerja lepas (freelancer), konsultan independen, dan content creator dengan penghasilan tidak tetap dapat menjumlahkan seluruh pendapatan proyek/adsense/endorse selama satu tahun. Bila akumulasi penghasilan bersih mencapai Rp119.000.000/tahun (atau tiap bulan menerima >= Rp9.916.667), maka wajib mengeluarkan zakat 2,5%.',
+    rujukan_dalil: 'QS. Al-Baqarah: 267 & Fatwa MUI No. 3 Tahun 2003',
+  },
+  {
+    slug: 'faq-profesi-bayar-bulanan-vs-tahunan',
+    kategori: 'Zakat Profesi',
+    kategori_slug: 'zakat-profesi',
+    urutan: 5,
+    pertanyaan: 'Lebih baik membayar zakat penghasilan setiap bulan atau dirapel setahun sekali?',
+    jawaban:
+      'Keduanya sah secara syariah. Membayar setiap bulan saat gajian (ta`jiluz zakat) ketika penghasilan mencapai Rp9.916.667/bulan dianjurkan BAZNAS RI karena lebih ringan, konsisten, dan membantu arus dana mustahik secara rutin. Bila penghasilan berfluktuasi, boleh dihitung akumulatif di akhir tahun dengan nisab Rp119.000.000/tahun.',
+    rujukan_dalil: 'Fatwa MUI No. 3/2003 & BAZNAS RI',
+  },
+  {
+    slug: 'faq-profesi-penghasilan-ganda-suami-istri',
+    kategori: 'Zakat Profesi',
+    kategori_slug: 'zakat-profesi',
+    urutan: 6,
+    pertanyaan: 'Jika suami dan istri sama-sama bekerja, apakah penghasilan digabung untuk menghitung nisab?',
+    jawaban:
+      'Dalam fiqh zakat, kewajiban zakat melekat pada kepemilikan individu (syakhshiyyah mustaqillah). Oleh karena itu, nisab penghasilan suami dan istri dihitung secara terpisah berdasarkan kepemilikan harta masing-masing, kecuali keduanya memang menyepakati penggabungan harta bersama dalam satu akun keluarga.',
+    rujukan_dalil: 'Al-Fiqh al-Islami wa Adillatuhu (Wahbah az-Zuhaili)',
+  },
+
+  // =========================================================================
+  // 2. HARTA SIMPANAN (6 Pertanyaan)
+  // =========================================================================
+  {
+    slug: 'faq-simpanan-emas-batangan-vs-perhiasan',
+    kategori: 'Harta Simpanan',
+    kategori_slug: 'harta-simpanan',
+    urutan: 7,
+    pertanyaan: 'Apakah perhiasan emas yang dipakai sehari-hari wajib dizakati seperti emas batangan?',
+    jawaban:
+      'Emas batangan (logam mulia), dinar, dan perhiasan emas yang disimpan sebagai investasi wajib dizakati 2,5% jika beratnya mencapai 85 gram (Rp119.000.000) dan melewati haul 1 tahun. Adapun perhiasan emas yang dipakai secara wajar sehari-hari oleh wanita, menurut jumhur ulama (Syafi`iyah, Malikiyah, Hanabilah) tidak wajib dizakati, kecuali melebihi batas kewajaran (israf) atau diniatkan untuk simpanan.',
+    rujukan_dalil: 'Al-Majmu` (Imam An-Nawawi) & PMA No. 52 Tahun 2014',
+  },
+  {
+    slug: 'faq-simpanan-tabungan-dan-deposito',
+    kategori: 'Harta Simpanan',
+    kategori_slug: 'harta-simpanan',
+    urutan: 8,
+    pertanyaan: 'Bagaimana cara menghitung zakat tabungan dan deposito di bank?',
+    jawaban:
+      'Saldo tabungan, giro, dan deposito yang dimiliki secara penuh dan mencapai nisab 85 gram emas (Rp119.000.000) selama 1 tahun hijriah (haul) wajib dizakati sebesar 2,5% dari saldo akhir setelah dikurangi utang jatuh tempo. Pada bank syariah, bagi hasil yang sah ikut dihitung; sedangkan pada bank konvensional, bunga bank tidak dimasukkan ke dalam pokok harta wajib zakat.',
+    rujukan_dalil: 'PMA No. 52 Tahun 2014 & Fiqh az-Zakah (Al-Qaradhawi)',
+  },
+  {
+    slug: 'faq-simpanan-cicilan-kpr-pengurang-maal',
+    kategori: 'Harta Simpanan',
+    kategori_slug: 'harta-simpanan',
+    urutan: 9,
+    pertanyaan: 'Apakah cicilan KPR atau utang jangka panjang boleh mengurangi kewajiban zakat maal?',
+    jawaban:
+      'Utang yang boleh menjadi pengurang aset zakat maal hanyalah utang atau cicilan KPR yang jatuh tempo pada periode/tahun berjalan (jangka pendek), bukan keseluruhan sisa pokok KPR 15–20 tahun ke depan. Apabila total aset simpanan dikurangi cicilan jatuh tempo tahun berjalan masih >= Rp119.000.000 dan mencapai haul, maka wajib zakat 2,5%.',
+    rujukan_dalil: 'Al-Mughni (Ibnu Qudamah) & Panduan Zakat Maal BAZNAS RI',
+  },
+  {
+    slug: 'faq-simpanan-dana-darurat-dan-pendidikan',
+    kategori: 'Harta Simpanan',
+    kategori_slug: 'harta-simpanan',
+    urutan: 10,
+    pertanyaan: 'Apakah tabungan dana darurat, dana pendidikan anak, atau tabungan haji wajib dizakati?',
+    jawaban:
+      'Dana darurat, dana pendidikan anak, dan tabungan rencana yang masih berada dalam penguasaan penuh pemiliknya tetap terhitung sebagai harta simpanan wajib zakat apabila total keseluruhannya mencapai nisab Rp119.000.000 dan tersimpan selama 1 tahun (haul). Khusus setoran porsi haji yang sudah disetorkan ke BPKH dan tidak bisa ditarik bebas tidak lagi dihitung sebagai aset likuid wajib zakat.',
+    rujukan_dalil: 'PMA No. 52 Tahun 2014 & BAZNAS RI',
+  },
+  {
+    slug: 'faq-simpanan-rumah-tinggal-vs-properti-investasi',
+    kategori: 'Harta Simpanan',
+    kategori_slug: 'harta-simpanan',
+    urutan: 11,
+    pertanyaan: 'Apakah rumah tinggal pribadi dan kendaraan harian dikenai zakat maal?',
+    jawaban:
+      'Tidak. Rumah tinggal utama, kendaraan untuk transportasi harian, perabotan rumah tangga, dan alat kerja pokok termasuk kebutuhan dasar (qinyah / al-hajat al-ashliyah) yang dibebaskan dari zakat maal. Zakat hanya dikenakan pada properti yang memang diperjualbelikan (aset perdagangan) atau hasil sewa bersihnya.',
+    rujukan_dalil: 'HR. Bukhari No. 1463 & Al-Fiqh al-Islami wa Adillatuhu',
+  },
+  {
+    slug: 'faq-simpanan-haul-saldo-fluktuatif',
+    kategori: 'Harta Simpanan',
+    kategori_slug: 'harta-simpanan',
+    urutan: 12,
+    pertanyaan: 'Bagaimana menentukan haul bila saldo tabungan sering naik-turun sepanjang tahun?',
+    jawaban:
+      'Untuk kemudahan perhitungan praktis, tetapkan satu tanggal haul setiap tahun (misalnya setiap tanggal 1 Ramadhan). Apabila saldo pada awal haul telah mencapai nisab Rp119.000.000 dan pada tanggal haul tahun berikutnya juga mencapai nisab, maka keluarkan zakat 2,5% dari total saldo akhir pada tanggal haul tersebut.',
+    rujukan_dalil: 'Fiqh az-Zakah (Al-Qaradhawi) & BAZNAS RI',
+  },
+
+  // =========================================================================
+  // 3. BISNIS MODERN (5 Pertanyaan: saham, kripto, UMKM, reksadana, kos)
+  // =========================================================================
+  {
+    slug: 'faq-bisnis-zakat-saham',
+    kategori: 'Bisnis Modern',
+    kategori_slug: 'bisnis-modern',
+    urutan: 13,
+    pertanyaan: 'Bagaimana ketentuan dan cara menghitung zakat saham syariah?',
+    jawaban:
+      'Perhitungan zakat saham bergantung pada tujuan kepemilikannya: (1) Jika saham diperjualbelikan secara aktif (trading/capital gain), maka dihitung seperti zakat perdagangan: 2,5% dari total nilai pasar portofolio saham pada saat haul jika >= Rp119.000.000. (2) Jika saham dimiliki jangka panjang untuk dividen, maka zakat sebesar 2,5% dikeluarkan dari dividen bersih yang diterima bila mencapai nisab.',
+    rujukan_dalil: 'PMA No. 52/2014 & Keputusan Muktamar Internasional Zakat I (Kuwait)',
+  },
+  {
+    slug: 'faq-bisnis-zakat-aset-kripto',
+    kategori: 'Bisnis Modern',
+    kategori_slug: 'bisnis-modern',
+    urutan: 14,
+    pertanyaan: 'Bagaimana hukum zakat atas kepemilikan aset kripto (cryptocurrency)?',
+    jawaban:
+      'Dalam kajian fiqh kontemporer bagi pihak yang memiliki aset kripto sebagai komoditas digital bernilai (sil`ah / aset perdagangan), apabila nilai pasar portofolio kripto yang dimiliki secara penuh mencapai nisab setara 85 gram emas (Rp119.000.000) dan melewati haul 1 tahun, maka diqiyaskan dengan zakat perdagangan (`urudh at-tijarah) sebesar 2,5% dari nilai pasar saat haul. Pastikan pula memperhatikan fatwa otoritas setempat terkait legalitas dan kehalalan instrumen transaksi.',
+    rujukan_dalil: 'Qiyas Urudh at-Tijarah, Al-Mughni & Kajian Fiqh Kontemporer BAZNAS',
+  },
+  {
+    slug: 'faq-bisnis-umkm-dan-toko-online',
+    kategori: 'Bisnis Modern',
+    kategori_slug: 'bisnis-modern',
+    urutan: 15,
+    pertanyaan: 'Bagaimana cara menghitung zakat perdagangan untuk UMKM dan toko online?',
+    jawaban:
+      'Zakat perdagangan UMKM maupun toko online (marketplace) dihitung dari aset lancar usaha pada saat haul: (Kas/saldo usaha + nilai stok barang dagangan siap jual + piutang lancar yang diharapkan kembali) dikurangi utang usaha jatuh tempo. Aset tetap seperti ruko, mesin, atau laptop operasional tidak dimasukkan. Jika hasil bersih >= Rp119.000.000 dan mencapai haul 1 tahun, zakatnya 2,5%.',
+    rujukan_dalil: 'QS. Al-Baqarah: 267, HR. Abu Dawud No. 1562 & PMA No. 52/2014',
+  },
+  {
+    slug: 'faq-bisnis-reksadana-dan-sukuk',
+    kategori: 'Bisnis Modern',
+    kategori_slug: 'bisnis-modern',
+    urutan: 16,
+    pertanyaan: 'Apakah investasi reksadana syariah dan sukuk negara wajib dizakati?',
+    jawaban:
+      'Ya. Nilai aktiva bersih (NAB) pada reksadana syariah (pasar uang, pendapatan tetap, campuran, maupun saham) serta pokok dan imbal hasil sukuk negara (SR/ST) termasuk harta berkembang (maal nami). Bila akumulasi seluruh aset likuid dan investasi tersebut mencapai nisab Rp119.000.000 dan memenuhi haul 1 tahun, maka wajib dizakati sebesar 2,5%.',
+    rujukan_dalil: 'UU No. 23/2011, PMA No. 52/2014 & BAZNAS RI',
+  },
+  {
+    slug: 'faq-bisnis-kos-kosan-dan-sewa-properti',
+    kategori: 'Bisnis Modern',
+    kategori_slug: 'bisnis-modern',
+    urutan: 17,
+    pertanyaan: 'Bagaimana menghitung zakat bisnis kos-kosan, kontrakan, atau sewa properti?',
+    jawaban:
+      'Pada usaha kos-kosan, kontrakan, atau properti sewa (mustaghallat), objek zakatnya bukanlah harga jual tanah dan bangunannya, melainkan pendapatan sewa bersih setelah dikurangi biaya operasional, perawatan, dan pajak. Pendapatan sewa bersih tersebut digabungkan dengan tabungan/penghasilan lain dan dikenai zakat 2,5% apabila mencapai nisab Rp119.000.000/tahun.',
+    rujukan_dalil: 'Fiqh az-Zakah (Yusuf al-Qaradhawi) & Al-Fiqh al-Islami wa Adillatuhu',
+  },
+
+  // =========================================================================
+  // 4. MUSTAHIK (5 Pertanyaan: online, kerabat, amil, fitrah uang/beras, distribusi)
+  // =========================================================================
+  {
+    slug: 'faq-mustahik-bayar-zakat-online',
+    kategori: 'Mustahik',
+    kategori_slug: 'mustahik',
+    urutan: 18,
+    pertanyaan: 'Apakah sah membayar zakat secara online melalui transfer bank, QRIS, atau aplikasi BAZNAS/LAZ?',
+    jawaban:
+      'Sah menurut syariat Islam. Pembayaran zakat secara online melalui lembaga amil resmi (BAZNAS atau LAZ berizin) termasuk akad tawkil (mewakilkan penyaluran kepada amil). Niat cukup dihadirkan di dalam hati saat melakukan transfer/pembayaran, tanpa syarat berjabat tangan fisik, dan lembaga amil wajib menerbitkan bukti setor zakat serta menyalurkannya kepada 8 golongan mustahik.',
+    rujukan_dalil: 'UU No. 23 Tahun 2011 & Fatwa/Kajian BAZNAS RI tentang Zakat Digital',
+  },
+  {
+    slug: 'faq-mustahik-zakat-untuk-kerabat',
+    kategori: 'Mustahik',
+    kategori_slug: 'mustahik',
+    urutan: 19,
+    pertanyaan: 'Bolehkah memberikan zakat kepada orang tua, anak, saudara kandung, atau kerabat dekat?',
+    jawaban:
+      'Zakat tidak boleh diberikan kepada pihak yang nafkahnya menjadi kewajiban muzaki, yaitu orang tua/kakek-nenek ke atas (ushul), anak/cucu ke bawah (furu`), dan istri. Namun, memberikan zakat kepada saudara kandung, paman, bibi, sepupu, atau kerabat lain yang tergolong fakir/miskin dan bukan tanggungan nafkah wajib justru sangat utama karena bernilai dua pahala: pahala zakat dan pahala silaturahmi.',
+    rujukan_dalil: 'HR. Tirmidzi No. 658 & Al-Majmu` (Imam An-Nawawi)',
+  },
+  {
+    slug: 'faq-mustahik-langsung-vs-amil-resmi',
+    kategori: 'Mustahik',
+    kategori_slug: 'mustahik',
+    urutan: 20,
+    pertanyaan: 'Lebih utama menyalurkan zakat langsung ke mustahik atau melalui lembaga amil resmi?',
+    jawaban:
+      'Keduanya sah, namun menyalurkan zakat melalui amil resmi (BAZNAS atau LAZ terakreditasi) lebih dianjurkan sebagaimana isyarat QS. At-Taubah: 103. Melalui amil resmi, data mustahik terverifikasi agar tidak tumpang tindih, distribusi dapat mencakup program pemberdayaan ekonomi produktif, serta menjaga kehormatan mustahik dari rasa sungkan.',
+    rujukan_dalil: 'QS. At-Taubah: 103 & UU No. 23 Tahun 2011',
+  },
+  {
+    slug: 'faq-mustahik-fitrah-uang-vs-beras',
+    kategori: 'Mustahik',
+    kategori_slug: 'mustahik',
+    urutan: 21,
+    pertanyaan: 'Bolehkah menunaikan zakat fitrah dalam bentuk uang tunai menggantikan beras?',
+    jawaban:
+      'Menurut mazhab Hanafi serta keputusan BAZNAS RI dan PMA No. 52 Tahun 2014, zakat fitrah boleh ditunaikan dalam bentuk uang senilai harga 2,5 kg (3,5 liter) beras makanan pokok setempat—pada acuan proyek ini sebesar Rp37.500 per jiwa (harga beras Rp15.000/kg)—terutama bila uang tunai lebih memudahkan dan lebih bermanfaat bagi kebutuhan mustahik menjelang Idul Fitri.',
+    rujukan_dalil: 'PMA No. 52 Tahun 2014, SK BAZNAS RI & Al-Fiqh al-Islami wa Adillatuhu',
+  },
+  {
+    slug: 'faq-mustahik-distribusi-lintas-daerah',
+    kategori: 'Mustahik',
+    kategori_slug: 'mustahik',
+    urutan: 22,
+    pertanyaan: 'Bolehkah dana zakat disalurkan kepada mustahik di luar kota atau wilayah bencana?',
+    jawaban:
+      'Hukum asalnya, zakat diprioritaskan bagi mustahik di daerah tempat harta muzaki berada. Namun menurut kesepakatan banyak ulama dan praktik pengelolaan zakat modern, memindahkan distribusi zakat ke daerah lain diperbolehkan bahkan diutamakan apabila terdapat hajat mendesak seperti bencana alam, kekeringan, kemiskinan ekstrem, atau ketika kebutuhan mustahik lokal telah tercukupi.',
+    rujukan_dalil: 'HR. Bukhari No. 1395, Al-Mughni (Ibnu Qudamah) & UU No. 23/2011',
+  },
+];
+
+export const rujukanFiqhData = [
+  {
+    kode: 'KITAB-FIQH-ZAKAT-QARADHAWI',
+    judul: 'Fiqh az-Zakah (Hukum Zakat)',
+    sumber: 'Prof. Dr. Yusuf al-Qaradhawi',
+    kategori: 'Kitab Fiqh Kontemporer',
+    penulis: 'Prof. Dr. Yusuf al-Qaradhawi',
+    tahun: '1969 (Cet. Muassasah ar-Risalah)',
+    deskripsi:
+      'Rujukan ensiklopedis utama fiqh zakat kontemporer mengenai zakat profesi, mustaghallat, investasi modern, dan manajemen amil zakat.',
+    urutan: 1,
+  },
+  {
+    kode: 'KITAB-AL-MAJMU-NAWAWI',
+    judul: 'Al-Majmu` Syarh al-Muhadzdzab',
+    sumber: 'Imam Abu Zakariya Muhyiddin an-Nawawi',
+    kategori: 'Kitab Fiqh Muktamad (Syafi`iyah)',
+    penulis: 'Imam An-Nawawi (w. 676 H)',
+    tahun: 'Klasik (Mazhab Syafi`i)',
+    deskripsi:
+      'Kitab rujukan utama mazhab Syafi`i yang merinci syarat nisab, haul, zakat perhiasan, zakat fitrah, serta kriteria 8 golongan mustahik.',
+    urutan: 2,
+  },
+  {
+    kode: 'KITAB-AL-MUGHNI-IBNU-QUDAMAH',
+    judul: 'Al-Mughni',
+    sumber: 'Imam Ibnu Qudamah al-Maqdisi',
+    kategori: 'Kitab Fiqh Muktamad (Perbandingan Mazhab)',
+    penulis: 'Imam Ibnu Qudamah (w. 620 H)',
+    tahun: 'Klasik (Mazhab Hanbali)',
+    deskripsi:
+      'Rujukan fiqh perbandingan mazhab yang membahas pengaruh utang jatuh tempo terhadap zakat maal, perdagangan, serta distribusi lintas wilayah.',
+    urutan: 3,
+  },
+  {
+    kode: 'KITAB-FIQH-ISLAM-ZUHAILI',
+    judul: 'Al-Fiqh al-Islami wa Adillatuhu',
+    sumber: 'Prof. Dr. Wahbah az-Zuhaili',
+    kategori: 'Kitab Fiqh Muktamad Modern',
+    penulis: 'Prof. Dr. Wahbah az-Zuhaili',
+    tahun: '1985 (Dar al-Fikr)',
+    deskripsi:
+      'Referensi fiqh empat mazhab beserta dalil Al-Qur`an dan Hadits untuk ketentuan zakat harta, emas, zakat fitrah nilai uang, dan fikih muamalah.',
+    urutan: 4,
+  },
+  {
+    kode: 'FATWA-MUI-03-2003',
+    judul: 'Fatwa MUI No. 3 Tahun 2003 tentang Zakat Penghasilan',
+    sumber: 'Majelis Ulama Indonesia',
+    kategori: 'Fatwa Nasional',
+    penulis: 'Komisi Fatwa Majelis Ulama Indonesia',
+    tahun: '2003',
+    deskripsi:
+      'Menetapkan kewajiban zakat sebesar 2,5% atas seluruh penghasilan halal (gaji, profesi, jasa) yang mencapai nisab setara 85 gram emas per tahun.',
+    urutan: 5,
+  },
+  {
+    kode: 'UU-23-2011',
+    judul: 'Undang-Undang RI No. 23 Tahun 2011 tentang Pengelolaan Zakat',
+    sumber: 'Pemerintah Republik Indonesia',
+    kategori: 'Regulasi Nasional',
+    penulis: 'DPR RI & Presiden Republik Indonesia',
+    tahun: '2011',
+    deskripsi:
+      'Payung hukum nasional tata kelola penghimpunan, pendistribusian, dan pendayagunaan zakat melalui BAZNAS dan Lembaga Amil Zakat (LAZ) resmi.',
+    urutan: 6,
+  },
+  {
+    kode: 'PMA-52-2014',
+    judul: 'Peraturan Menteri Agama RI No. 52 Tahun 2014',
+    sumber: 'Kementerian Agama RI',
+    kategori: 'Regulasi Teknis Kemenag RI',
+    penulis: 'Kementerian Agama Republik Indonesia',
+    tahun: '2014 (jo. PMA No. 31/2019)',
+    deskripsi:
+      'Mengatur syarat dan tata cara teknis penghitungan zakat maal (emas, tabungan, perdagangan, saham, pendapatan/jasa) serta zakat fitrah 2,5 kg/3,5 liter beras.',
+    urutan: 7,
+  },
+  {
+    kode: 'SK-BAZNAS-NISAB',
+    judul: 'SK Ketua BAZNAS RI tentang Standar Nisab Zakat Pendapatan & Fitrah',
+    sumber: 'BAZNAS RI',
+    kategori: 'Standar Acuan Nisab',
+    penulis: 'Badan Amil Zakat Nasional (BAZNAS RI)',
+    tahun: 'Acuan Proyek Terkunci V2.1',
+    deskripsi:
+      'Acuan standar nisab 85 gr emas (Rp1.400.000/gr = Rp119.000.000/thn; Rp9.916.667/bln) dan fitrah 2,5 kg beras (Rp15.000/kg = Rp37.500/jiwa).',
+    urutan: 8,
+  },
+];
+
 export const demoUserData = {
   nama: 'Zahra Sakinah',
   email: 'zahra@sakinahzakat.id',

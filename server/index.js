@@ -18,6 +18,7 @@ import profileRoutes from './src/routes/profileRoutes.js';
 import edukasiRoutes from './src/routes/edukasiRoutes.js';
 import panduanRoutes from './src/routes/panduanRoutes.js';
 import kalkulatorRoutes from './src/routes/kalkulatorRoutes.js';
+import faqRoutes from './src/routes/faqRoutes.js';
 
 const app = express();
 
@@ -89,6 +90,9 @@ app.use('/api/v1/panduan', panduanRoutes);
 
 // Modul Engine Kalkulator Zakat Interaktif (Fase 3)
 app.use('/api/v1/kalkulator', kalkulatorRoutes);
+
+// Modul FAQ Kontemporer, Pencarian FTS & Rujukan Fiqh (Fase 4)
+app.use('/api/v1/faq', faqRoutes);
 
 // 404 & Global Error Handler
 app.use(notFoundHandler);
