@@ -3,6 +3,7 @@ import pool from './src/config/database.js';
 import {
   edukasiZakatData,
   panduanDoaData,
+  masterNisabData,
   demoUserData,
 } from './src/data/seedData.js';
 import { hashPassword } from './src/utils/auth.js';
@@ -112,6 +113,36 @@ async function seedDatabase() {
       );
     }
 
+    for (const item of masterNisabData) {
+      await client.query(
+        `INSERT INTO master_nisab (
+          kode,
+          nama,
+          nilai,
+          satuan,
+          sumber_acuan,
+          keterangan,
+          updated_at
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, NOW())
+        ON CONFLICT (kode) DO UPDATE SET
+          nama = EXCLUDED.nama,
+          nilai = EXCLUDED.nilai,
+          satuan = EXCLUDED.satuan,
+          sumber_acuan = EXCLUDED.sumber_acuan,
+          keterangan = EXCLUDED.keterangan,
+          updated_at = NOW()`,
+        [
+          item.kode,
+          item.nama,
+          item.nilai,
+          item.satuan,
+          item.sumber_acuan,
+          item.keterangan,
+        ]
+      );
+    }
+
     const demoPasswordHash = await hashPassword(demoUserData.password);
     await client.query(
       `INSERT INTO users (nama, email, password_hash, role, updated_at)
@@ -141,12 +172,17 @@ async function seedDatabase() {
        FROM panduan_doa`
     );
 
+    const { rows: nisabCount } = await client.query(
+      'SELECT COUNT(*)::int AS total FROM master_nisab'
+    );
+
     console.log(
       `[Seed] Berhasil menyemai ${edukasiCount[0].total} baris edukasi_zakat ` +
         `(${edukasiCount[0].total - mustahikCount[0].total} ensiklopedia + ${mustahikCount[0].total} mustahik), ` +
         `${panduanCount[0].total} baris panduan_doa ` +
         `(${panduanCount[0].tata_cara} tata_cara + ${panduanCount[0].niat} niat + ${panduanCount[0].doa} doa, ` +
         `${panduanCount[0].audio_total} audio_url), ` +
+        `${nisabCount[0].total} baris master_nisab, ` +
         `dan 1 akun demo (${demoUserData.email}).`
     );
   } catch (err) {

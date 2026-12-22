@@ -514,6 +514,27 @@ export const panduanDoaData = [
   },
 ];
 
+export const masterNisabData = [
+  {
+    kode: 'harga_emas_per_gram',
+    nama: 'Harga Emas Murni 24K per Gram',
+    nilai: 1_400_000,
+    satuan: 'IDR/gram',
+    sumber_acuan: 'SK Ketua BAZNAS RI & Fatwa MUI No. 3 Tahun 2003',
+    keterangan:
+      'Harga acuan emas murni 24 karat untuk batas nisab 85 gram (Rp119.000.000/tahun atau Rp9.916.667/bulan, kadar 2,5%).',
+  },
+  {
+    kode: 'harga_beras_per_kg',
+    nama: 'Harga Beras Standar per Kilogram',
+    nilai: 15_000,
+    satuan: 'IDR/kg',
+    sumber_acuan: 'SK Ketua BAZNAS RI & Fatwa MUI No. 3 Tahun 2003',
+    keterangan:
+      'Harga acuan beras konsumsi standar untuk zakat fitrah 2,5 kg (3,5 liter) = Rp37.500/jiwa.',
+  },
+];
+
 export const demoUserData = {
   nama: 'Zahra Sakinah',
   email: 'zahra@sakinahzakat.id',

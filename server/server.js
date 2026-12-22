@@ -1,12 +1,23 @@
 import './src/config/env.js';
 import app from './index.js';
 import { env } from './src/config/env.js';
-import pool, { warmUpDatabase } from './src/config/database.js';
+import pool, { warmUpDatabase as pingDatabase } from './src/config/database.js';
+import NisabModel from './src/models/NisabModel.js';
+
+export async function warmUpDatabase() {
+  const durationMs = await pingDatabase();
+  const acuan = await NisabModel.getAcuanHarga({ bypassCache: true });
+  return { durationMs, acuan };
+}
 
 async function startServer() {
   try {
-    const warmUpMs = await warmUpDatabase();
-    console.log(`[Database] Pool PostgreSQL siap (warm-up SELECT 1 dalam ${warmUpMs} ms).`);
+    const { durationMs, acuan } = await warmUpDatabase();
+    console.log(
+      `[Database] Pool PostgreSQL siap (warm-up SELECT 1 dalam ${durationMs} ms) ` +
+        `| Acuan nisab: Emas Rp${acuan.hargaEmasPerGram.toLocaleString('id-ID')}/gr, ` +
+        `Beras Rp${acuan.hargaBerasPerKg.toLocaleString('id-ID')}/kg.`
+    );
   } catch (err) {
     console.error('[Database] Gagal melakukan warm-up PostgreSQL:', err.message);
     process.exit(1);

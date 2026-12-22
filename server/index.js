@@ -17,6 +17,7 @@ import authRoutes from './src/routes/authRoutes.js';
 import profileRoutes from './src/routes/profileRoutes.js';
 import edukasiRoutes from './src/routes/edukasiRoutes.js';
 import panduanRoutes from './src/routes/panduanRoutes.js';
+import kalkulatorRoutes from './src/routes/kalkulatorRoutes.js';
 
 const app = express();
 
@@ -85,6 +86,9 @@ app.use('/api/v1/edukasi', edukasiRoutes);
 
 // Modul Panduan Ibadah, Niat & Kumpulan Doa Zakat (Fase 2)
 app.use('/api/v1/panduan', panduanRoutes);
+
+// Modul Engine Kalkulator Zakat Interaktif (Fase 3)
+app.use('/api/v1/kalkulator', kalkulatorRoutes);
 
 // 404 & Global Error Handler
 app.use(notFoundHandler);
