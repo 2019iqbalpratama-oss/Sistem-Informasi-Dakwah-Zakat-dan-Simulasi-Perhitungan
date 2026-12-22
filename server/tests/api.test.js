@@ -13,7 +13,7 @@ function assertStandardEnvelope(body) {
   assert.ok(body.data === null || typeof body.data === 'object');
 }
 
-describe('Fase 0–3 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan Doa & Kalkulator Zakat', () => {
+describe('Fase 0–4 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan, Kalkulator & FAQ FTS', () => {
   before(() => {
     memoryCache.clear();
   });
@@ -429,5 +429,109 @@ describe('Fase 0–3 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan Doa &
     assert.equal(missingFields.status, 400);
     assertStandardEnvelope(missingFields.body);
     assert.equal(missingFields.body.success, false);
+  });
+
+  // =========================================================================
+  // FASE 4: FAQ Kontemporer (22 Item), Pencarian GIN FTS & 8 Rujukan Fiqh
+  // =========================================================================
+  it('GET /api/v1/faq mengembalikan 22 pertanyaan dalam 4 kategori dengan X-Cache MISS -> HIT', async () => {
+    memoryCache.clear();
+
+    const firstRes = await request(app).get('/api/v1/faq');
+    assert.equal(firstRes.status, 200);
+    assert.equal(firstRes.headers['x-cache'], 'MISS');
+    assertStandardEnvelope(firstRes.body);
+    assert.equal(firstRes.body.success, true);
+    assert.equal(firstRes.body.data.total, 22);
+    assert.equal(firstRes.body.data.items.length, 22);
+    assert.ok(firstRes.body.data.items[0].pertanyaan);
+    assert.ok(firstRes.body.data.items[0].jawaban);
+    assert.ok(firstRes.body.data.items[0].rujukan_dalil);
+
+    const secondRes = await request(app).get('/api/v1/faq');
+    assert.equal(secondRes.status, 200);
+    assert.equal(secondRes.headers['x-cache'], 'HIT');
+
+    const bisnisRes = await request(app)
+      .get('/api/v1/faq')
+      .query({ kategori: 'Bisnis Modern' });
+    assert.equal(bisnisRes.status, 200);
+    assert.equal(bisnisRes.body.data.total, 5);
+    for (const item of bisnisRes.body.data.items) {
+      assert.equal(item.kategori, 'Bisnis Modern');
+    }
+  });
+
+  it('GET /api/v1/faq/kategori mengembalikan 4 kategori dengan distribusi 6/6/5/5 (total 22)', async () => {
+    const res = await request(app).get('/api/v1/faq/kategori');
+    assert.equal(res.status, 200);
+    assertStandardEnvelope(res.body);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.data.total, 4);
+
+    const byNama = Object.fromEntries(
+      res.body.data.items.map((item) => [item.nama, item.jumlah])
+    );
+    assert.deepEqual(byNama, {
+      'Zakat Profesi': 6,
+      'Harta Simpanan': 6,
+      'Bisnis Modern': 5,
+      Mustahik: 5,
+    });
+  });
+
+  it('GET /api/v1/faq/search mendukung FTS + ILIKE case-insensitive, filter kategori, empty state & validasi 400', async () => {
+    const kriptoLower = await request(app).get('/api/v1/faq/search').query({ q: 'kripto' });
+    const kriptoUpper = await request(app).get('/api/v1/faq/search').query({ q: 'KRIPTO' });
+    assert.equal(kriptoLower.status, 200);
+    assert.equal(kriptoUpper.status, 200);
+    assertStandardEnvelope(kriptoLower.body);
+    assert.ok(kriptoLower.body.data.total >= 1);
+    assert.equal(kriptoLower.body.data.total, kriptoUpper.body.data.total);
+
+    for (const keyword of ['saham', 'KPR', 'emas', 'THR', 'online']) {
+      const res = await request(app).get('/api/v1/faq/search').query({ q: keyword });
+      assert.equal(res.status, 200);
+      assert.ok(
+        res.body.data.total >= 1,
+        `Kata kunci '${keyword}' seharusnya menemukan minimal 1 FAQ`
+      );
+    }
+
+    const filteredRes = await request(app)
+      .get('/api/v1/faq/search')
+      .query({ q: 'zakat', kategori: 'Mustahik' });
+    assert.equal(filteredRes.status, 200);
+    assert.ok(filteredRes.body.data.total >= 1);
+    for (const item of filteredRes.body.data.items) {
+      assert.equal(item.kategori, 'Mustahik');
+    }
+
+    const emptyRes = await request(app).get('/api/v1/faq/search').query({ q: 'tidakada123' });
+    assert.equal(emptyRes.status, 200);
+    assertStandardEnvelope(emptyRes.body);
+    assert.equal(emptyRes.body.data.total, 0);
+    assert.deepEqual(emptyRes.body.data.items, []);
+
+    const invalidShort = await request(app).get('/api/v1/faq/search').query({ q: 'a' });
+    assert.equal(invalidShort.status, 400);
+    assertStandardEnvelope(invalidShort.body);
+    assert.equal(invalidShort.body.success, false);
+    assert.equal(invalidShort.body.data, null);
+  });
+
+  it('GET /api/v1/faq/rujukan mengembalikan 8 rujukan kitab fiqh, Fatwa MUI & regulasi RI', async () => {
+    const res = await request(app).get('/api/v1/faq/rujukan');
+    assert.equal(res.status, 200);
+    assertStandardEnvelope(res.body);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.data.total, 8);
+    assert.equal(res.body.data.items.length, 8);
+
+    const kodes = res.body.data.items.map((item) => item.kode);
+    assert.ok(kodes.includes('FATWA-MUI-03-2003'));
+    assert.ok(kodes.includes('UU-23-2011'));
+    assert.ok(kodes.includes('PMA-52-2014'));
+    assert.ok(kodes.includes('KITAB-FIQH-ZAKAT-QARADHAWI'));
   });
 });
