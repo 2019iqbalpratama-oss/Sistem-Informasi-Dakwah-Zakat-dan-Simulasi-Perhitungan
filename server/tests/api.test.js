@@ -13,7 +13,7 @@ function assertStandardEnvelope(body) {
   assert.ok(body.data === null || typeof body.data === 'object');
 }
 
-describe('Fase 0, Fase 1 & Fase 2 — Integrasi API Sistem, Auth Demo, Edukasi & Panduan Doa', () => {
+describe('Fase 0–3 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan Doa & Kalkulator Zakat', () => {
   before(() => {
     memoryCache.clear();
   });
@@ -302,5 +302,132 @@ describe('Fase 0, Fase 1 & Fase 2 — Integrasi API Sistem, Auth Demo, Edukasi &
     assertStandardEnvelope(notFoundRes.body);
     assert.equal(notFoundRes.body.success, false);
     assert.equal(notFoundRes.body.data, null);
+  });
+
+  // =========================================================================
+  // FASE 3: Engine Kalkulator Zakat Interaktif & master_nisab
+  // =========================================================================
+  it('GET /api/v1/kalkulator/nisab mengembalikan acuan terkunci BAZNAS + sumber_acuan & updated_at', async () => {
+    memoryCache.clear();
+
+    const res = await request(app).get('/api/v1/kalkulator/nisab');
+    assert.equal(res.status, 200);
+    assertStandardEnvelope(res.body);
+    assert.equal(res.body.success, true);
+
+    const { data } = res.body;
+    assert.equal(data.emas.nisabGram, 85);
+    assert.equal(data.emas.hargaPerGram, 1_400_000);
+    assert.equal(data.emas.nisabTahunan, 119_000_000);
+    assert.equal(data.emas.nisabBulanan, 9_916_667);
+    assert.equal(data.emas.kadar, 0.025);
+    assert.equal(data.fitrah.takaranKg, 2.5);
+    assert.equal(data.fitrah.takaranLiter, 3.5);
+    assert.equal(data.fitrah.hargaBerasPerKg, 15_000);
+    assert.equal(data.fitrah.nominalPerJiwa, 37_500);
+    assert.ok(typeof data.sumber_acuan === 'string' && data.sumber_acuan.includes('BAZNAS'));
+    assert.ok(typeof data.updated_at === 'string' && data.updated_at.length > 0);
+  });
+
+  it('POST /api/v1/kalkulator/hitung menghitung Penghasilan, Maal (termasuk harga kustom), Emas & Fitrah secara stateless', async () => {
+    const { rows: beforeRows } = await pool.query('SELECT COUNT(*)::int AS total FROM simulasi_zakat');
+
+    // Penghasilan tepat nisab bulanan (P-01)
+    const p1 = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'penghasilan',
+      periode: 'bulanan',
+      pendapatan: 9_916_667,
+      pengeluaran: 0,
+    });
+    assert.equal(p1.status, 200);
+    assertStandardEnvelope(p1.body);
+    assert.equal(p1.body.data.wajibZakat, true);
+    assert.equal(p1.body.data.nominalZakat, 247_917);
+    assert.equal(p1.body.data.isHargaKustom, false);
+    assert.ok(p1.headers['ratelimit-limit'] || p1.headers['ratelimit']);
+
+    // Maal dengan harga emas kustom Rp1.500.000/gr (M-06)
+    const m6 = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'maal',
+      aset: 127_500_000,
+      hutang: 0,
+      haulTerpenuhi: true,
+      hargaEmas: 1_500_000,
+    });
+    assert.equal(m6.status, 200);
+    assertStandardEnvelope(m6.body);
+    assert.equal(m6.body.data.wajibZakat, true);
+    assert.equal(m6.body.data.nominalZakat, 3_187_500);
+    assert.equal(m6.body.data.isHargaKustom, true);
+
+    // Maal haul false (M-03)
+    const m3 = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'maal',
+      aset: 150_000_000,
+      hutang: 0,
+      haulTerpenuhi: false,
+    });
+    assert.equal(m3.status, 200);
+    assert.equal(m3.body.data.wajibZakat, false);
+    assert.equal(m3.body.data.nominalZakat, 0);
+
+    // Fitrah 3 jiwa beras ganjil Rp14.333/kg (F-04) & 0 jiwa (F-01)
+    const f4 = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'fitrah',
+      jumlahJiwa: 3,
+      hargaBeras: 14_333,
+    });
+    assert.equal(f4.status, 200);
+    assert.equal(f4.body.data.wajibZakat, true);
+    assert.equal(f4.body.data.nominalZakat, 107_499);
+    assert.equal(f4.body.data.isHargaKustom, true);
+
+    const f1 = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'fitrah',
+      jumlahJiwa: 0,
+    });
+    assert.equal(f1.status, 200);
+    assert.equal(f1.body.data.wajibZakat, false);
+    assert.equal(f1.body.data.nominalZakat, 0);
+
+    // Emas 85 gram
+    const emas = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'emas',
+      beratEmasGram: 85,
+      haulTerpenuhi: true,
+    });
+    assert.equal(emas.status, 200);
+    assert.equal(emas.body.data.wajibZakat, true);
+    assert.equal(emas.body.data.nominalZakat, 2_975_000);
+
+    // Pastikan stateless: tidak menyimpan nominal pengguna ke database
+    const { rows: afterRows } = await pool.query('SELECT COUNT(*)::int AS total FROM simulasi_zakat');
+    assert.equal(afterRows[0].total, beforeRows[0].total);
+  });
+
+  it('POST /api/v1/kalkulator/hitung menolak payload tidak valid dengan 400 Bad Request', async () => {
+    const invalidJenis = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'kripto',
+      aset: 100_000_000,
+    });
+    assert.equal(invalidJenis.status, 400);
+    assertStandardEnvelope(invalidJenis.body);
+    assert.equal(invalidJenis.body.success, false);
+    assert.equal(invalidJenis.body.data, null);
+
+    const negativeValue = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'penghasilan',
+      pendapatan: -5_000_000,
+    });
+    assert.equal(negativeValue.status, 400);
+    assertStandardEnvelope(negativeValue.body);
+    assert.equal(negativeValue.body.success, false);
+
+    const missingFields = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'fitrah',
+    });
+    assert.equal(missingFields.status, 400);
+    assertStandardEnvelope(missingFields.body);
+    assert.equal(missingFields.body.success, false);
   });
 });

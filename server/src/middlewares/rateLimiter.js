@@ -32,3 +32,5 @@ export const calcRateLimiter = rateLimit({
       null
     ),
 });
+
+export const calculatorRateLimiter = calcRateLimiter;
