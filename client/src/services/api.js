@@ -95,4 +95,9 @@ export const panduanService = {
   getDoa: () => api.get('/panduan/doa', { skipAuthEvent: true }),
 };
 
+export const kalkulatorApi = {
+  getNisab: () => api.get('/kalkulator/nisab', { skipAuthEvent: true }),
+  hitung: (payload) => api.post('/kalkulator/hitung', payload, { skipAuthEvent: true }),
+};
+
 export default api;
