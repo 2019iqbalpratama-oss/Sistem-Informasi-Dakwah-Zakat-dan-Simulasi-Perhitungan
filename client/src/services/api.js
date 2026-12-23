@@ -100,4 +100,22 @@ export const kalkulatorApi = {
   hitung: (payload) => api.post('/kalkulator/hitung', payload, { skipAuthEvent: true }),
 };
 
+export const faqService = {
+  getAll: (params = {}) =>
+    api.get('/faq', {
+      params,
+      skipAuthEvent: true,
+    }),
+  search: (queryText, kategori) =>
+    api.get('/faq/search', {
+      params: {
+        q: queryText,
+        ...(kategori ? { kategori } : {}),
+      },
+      skipAuthEvent: true,
+    }),
+  getKategori: () => api.get('/faq/kategori', { skipAuthEvent: true }),
+  getRujukan: () => api.get('/faq/rujukan', { skipAuthEvent: true }),
+};
+
 export default api;
