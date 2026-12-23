@@ -346,6 +346,27 @@ describe('Fase 0–4 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan, Kalk
     assert.equal(p1.body.data.isHargaKustom, false);
     assert.ok(p1.headers['ratelimit-limit'] || p1.headers['ratelimit']);
 
+    // Penghasilan dengan pengeluaran & alias hutangJatuhTempo (paritas FE <-> BE, P-04)
+    const p4Pengeluaran = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'penghasilan',
+      periode: 'bulanan',
+      pendapatan: 12_000_000,
+      pengeluaran: 3_000_000,
+    });
+    assert.equal(p4Pengeluaran.status, 200);
+    assert.equal(p4Pengeluaran.body.data.wajibZakat, false);
+    assert.equal(p4Pengeluaran.body.data.nominalZakat, 0);
+
+    const p4Alias = await request(app).post('/api/v1/kalkulator/hitung').send({
+      jenis: 'penghasilan',
+      periode: 'bulanan',
+      nominal: 12_000_000,
+      hutangJatuhTempo: 3_000_000,
+    });
+    assert.equal(p4Alias.status, 200);
+    assert.equal(p4Alias.body.data.wajibZakat, false);
+    assert.equal(p4Alias.body.data.nominalZakat, 0);
+
     // Maal dengan harga emas kustom Rp1.500.000/gr (M-06)
     const m6 = await request(app).post('/api/v1/kalkulator/hitung').send({
       jenis: 'maal',
