@@ -249,20 +249,25 @@ export default function KalkulatorPage() {
     if (activeTab === 'maal') {
       return {
         jenis: 'maal',
-        nominal: Number(maal.savings) + Number(maal.goldSilver) + Number(maal.investment),
-        hutangJatuhTempo: Number(maal.debt),
+        aset: Number(maal.savings) + Number(maal.goldSilver) + Number(maal.investment),
+        hutang: Number(maal.debt),
         haulTerpenuhi: maal.haul,
+        hargaEmas: Number(reference.hargaEmas),
       };
     }
     if (activeTab === 'fitrah') {
-      return { jenis: 'fitrah', jumlahJiwa: Number(fitrah.count) };
+      return {
+        jenis: 'fitrah',
+        jumlahJiwa: Number(fitrah.count),
+        hargaBeras: Number(reference.hargaBeras),
+      };
     }
     return {
       jenis: 'penghasilan',
       periode: 'bulanan',
-      nominal: Number(income.salary),
-      bonusAtauLainnya: Number(income.extra),
-      hutangJatuhTempo: Number(income.expenses),
+      pendapatan: Number(income.salary) + Number(income.extra),
+      pengeluaran: Number(income.expenses),
+      hargaEmas: Number(reference.hargaEmas),
     };
   }
 
@@ -407,19 +412,19 @@ export default function KalkulatorPage() {
             </div>
           </div>
           <div className="mt-3 rounded-xl border border-sapphire/15 bg-sapphire-soft px-4 py-3 text-xs leading-relaxed text-navy-muted">
-            <span className="font-semibold text-navy">sumber_acuan dari server:</span>{' '}
+            <span className="font-semibold text-navy">Sumber Acuan:</span>{' '}
             {reference.sumberAcuan || OFFICIAL_SOURCE}
-            <span className="mx-2 text-slate-400">|</span>
-            <span className="font-semibold text-navy">updated_at:</span>{' '}
-            {reference.updatedAt ? String(reference.updatedAt) : 'belum disediakan server'}
+            <span className="mx-2 text-slate-400">&bull;</span>
+            <span className="font-semibold text-navy">Diperbarui:</span>{' '}
+            {reference.updatedAt ? formatUpdatedAt(reference.updatedAt) : 'Belum tersedia'}
           </div>
 
           <div className="mt-5 rounded-2xl border border-cream-dark p-4 sm:p-5">
             <div className="mb-4">
               <h3 className="font-bold text-navy">Sesuaikan Harga Acuan</h3>
               <p className="mt-1 text-xs leading-relaxed text-navy-muted">
-                Perubahan berlaku untuk simulasi lokal. Verifikasi server memakai harga acuan yang
-                dikirim layanan API.
+                Perubahan berlaku untuk simulasi lokal dan ikut diverifikasi ke Server Engine saat
+                Anda menekan tombol verifikasi.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -786,8 +791,7 @@ export default function KalkulatorPage() {
                       </p>
                       {(customGold || customRice) && (
                         <p className="mt-1">
-                          Harga kustom berbeda dari acuan server. Samakan kembali harga acuan untuk
-                          membandingkan hasil dengan parameter server.
+                          Diverifikasi menggunakan Harga Kustom Pengguna.
                         </p>
                       )}
                     </>

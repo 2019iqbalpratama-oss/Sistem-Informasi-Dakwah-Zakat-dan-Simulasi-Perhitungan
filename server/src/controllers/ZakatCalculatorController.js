@@ -60,7 +60,7 @@ export const ZakatCalculatorController = {
         pendapatan,
         nominal,
         bonusAtauLainnya = 0,
-        pengeluaran = 0,
+        pengeluaran,
         aset,
         hutang,
         hutangJatuhTempo = 0,
@@ -87,7 +87,8 @@ export const ZakatCalculatorController = {
         }
 
         const totalPendapatan = Number(rawPendapatan) + Number(bonusAtauLainnya || 0);
-        const totalPengeluaran = Number(pengeluaran || 0);
+        const totalPengeluaran =
+          pengeluaran !== undefined ? Number(pengeluaran) : Number(hutangJatuhTempo || 0);
         isHargaKustom = effectiveHargaEmas !== acuan.hargaEmasPerGram;
 
         result = calculateZakatPenghasilan(
