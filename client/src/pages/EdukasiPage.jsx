@@ -1,16 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowRight,
   BookOpen,
-  DatabaseBackup,
   Filter,
   RefreshCw,
 } from 'lucide-react';
 import BaseContainer from '../components/BaseContainer';
 import MustahikGrid from '../components/MustahikGrid';
-import mockData from '../data/mockData.json';
 import { edukasiApi, extractErrorMessage, isNetworkOrUnavailableError } from '../services/api';
 
 const DEFAULT_CATEGORIES = [
@@ -53,7 +51,6 @@ export default function EdukasiPage() {
   const [articles, setArticles] = useState([]);
   const [articlesLoading, setArticlesLoading] = useState(true);
   const [articlesError, setArticlesError] = useState('');
-  const [usingOfflineArticles, setUsingOfflineArticles] = useState(false);
 
   const [mustahikItems, setMustahikItems] = useState([]);
   const [dalilUtama, setDalilUtama] = useState(null);
@@ -63,7 +60,6 @@ export default function EdukasiPage() {
   const fetchArticles = useCallback(async (kategori) => {
     setArticlesLoading(true);
     setArticlesError('');
-    setUsingOfflineArticles(false);
 
     try {
       const response = await edukasiApi.getAll(
@@ -99,7 +95,7 @@ export default function EdukasiPage() {
       const response = await edukasiApi.getMustahik();
       const payload = response?.data?.data || {};
       setMustahikItems(payload.items || []);
-      setDalilUtama(payload.dalil_utama || mockData.edukasi.mustahik.dalil_utama);
+      setDalilUtama(payload.dalil_utama || null);
     } catch (error) {
       const msg = isNetworkOrUnavailableError(error)
         ? 'Server API belum aktif sehingga daftar 8 golongan mustahik belum dapat dimuat.'
@@ -120,41 +116,14 @@ export default function EdukasiPage() {
     fetchMustahik();
   }, [fetchMustahik]);
 
-  const handleUseOfflineFallback = () => {
-    const filteredMock =
-      selectedKategori === 'Semua'
-        ? mockData.edukasi.items
-        : mockData.edukasi.items.filter(
-            (item) => item.kategori.toLowerCase() === selectedKategori.toLowerCase()
-          );
-    setArticles(filteredMock);
-    setArticlesError('');
-    setUsingOfflineArticles(true);
-
-    setMustahikItems(mockData.edukasi.mustahik.items);
-    setDalilUtama(mockData.edukasi.mustahik.dalil_utama);
-    setMustahikError('');
-  };
-
-  const handleRetryAll = () => {
-    fetchArticles(selectedKategori);
-    fetchMustahik();
-  };
-
-  const displayedArticles = useMemo(() => {
-    if (!usingOfflineArticles) return articles;
-    if (selectedKategori === 'Semua') return mockData.edukasi.items;
-    return mockData.edukasi.items.filter(
-      (item) => item.kategori.toLowerCase() === selectedKategori.toLowerCase()
-    );
-  }, [articles, selectedKategori, usingOfflineArticles]);
+  const displayedArticles = articles;
 
   return (
     <BaseContainer className="py-6 sm:py-10 lg:py-12">
       <div className="space-y-10">
         {/* Header Katalog Edukasi */}
         <section className="rounded-3xl border border-navy-light bg-navy p-6 text-cream shadow-lg sm:p-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold-light">
             <BookOpen className="h-3.5 w-3.5" />
             Ensiklopedia Fiqh Zakat
           </span>
@@ -166,24 +135,6 @@ export default function EdukasiPage() {
             zakat (asnaf) dengan dalil Al-Qur&rsquo;an, Hadits, dan rujukan resmi BAZNAS RI.
           </p>
         </section>
-
-        {/* Banner Mode Cadangan Offline (jika diaktifkan user) */}
-        {usingOfflineArticles && (
-          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-gold/40 bg-gold-soft px-4 py-3 text-xs text-navy sm:flex-row sm:items-center">
-            <p>
-              <span className="font-bold">Mode Pratinjau Offline:</span> Menampilkan data cadangan
-              lokal (<code className="font-mono">mockData.json</code>) karena server API belum aktif.
-            </p>
-            <button
-              type="button"
-              onClick={handleRetryAll}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-navy px-3 py-1.5 font-semibold text-white transition hover:bg-navy-light"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Coba Sambungkan Ulang
-            </button>
-          </div>
-        )}
 
         {/* Seksi Katalog Artikel Ensiklopedia */}
         <section aria-labelledby="artikel-edukasi-heading" className="space-y-5">
@@ -255,14 +206,6 @@ export default function EdukasiPage() {
                 >
                   <RefreshCw className="h-4 w-4" />
                   Coba Lagi
-                </button>
-                <button
-                  type="button"
-                  onClick={handleUseOfflineFallback}
-                  className="inline-flex items-center gap-2 rounded-xl border border-cream-dark bg-white px-4 py-2.5 text-sm font-semibold text-navy transition hover:bg-cream"
-                >
-                  <DatabaseBackup className="h-4 w-4 text-gold" />
-                  Lihat Data Cadangan Lokal
                 </button>
               </div>
             </div>

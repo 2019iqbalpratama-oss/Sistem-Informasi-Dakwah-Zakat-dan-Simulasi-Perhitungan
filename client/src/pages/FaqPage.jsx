@@ -164,7 +164,7 @@ export default function FaqPage() {
     <BaseContainer size="wide" className="py-6 sm:py-10 lg:py-12">
       <div className="space-y-10 sm:space-y-12">
         <section className="rounded-3xl border border-navy-light bg-navy p-6 text-cream shadow-lg sm:p-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold-light">
             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
             Panduan &amp; Jawaban Syariah
           </span>

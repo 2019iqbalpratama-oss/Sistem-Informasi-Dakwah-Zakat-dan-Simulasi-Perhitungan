@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import mockData from '../data/mockData.json';
 import {
   TOKEN_STORAGE_KEY,
   UNAUTHORIZED_EVENT,
@@ -10,8 +9,6 @@ import {
   profileApi,
 } from '../services/api';
 import { AuthContext } from './contexts';
-
-const DEMO_TOKEN_PREFIX = 'demo-local-jwt-';
 
 function readStoredUser() {
   try {
@@ -26,25 +23,18 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_STORAGE_KEY));
   const [user, setUser] = useState(() => readStoredUser());
   const [isLoading, setIsLoading] = useState(() => Boolean(localStorage.getItem(TOKEN_STORAGE_KEY)));
-  const [isDemoSession, setIsDemoSession] = useState(() => {
-    const currentToken = localStorage.getItem(TOKEN_STORAGE_KEY);
-    return Boolean(currentToken && currentToken.startsWith(DEMO_TOKEN_PREFIX));
-  });
-
   const clearSession = useCallback(() => {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     localStorage.removeItem(USER_STORAGE_KEY);
     setToken(null);
     setUser(null);
-    setIsDemoSession(false);
   }, []);
 
-  const persistSession = useCallback((nextToken, nextUser, demo = false) => {
+  const persistSession = useCallback((nextToken, nextUser) => {
     localStorage.setItem(TOKEN_STORAGE_KEY, nextToken);
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(nextUser));
     setToken(nextToken);
     setUser(nextUser);
-    setIsDemoSession(demo);
   }, []);
 
   const refreshProfile = useCallback(async () => {
@@ -54,21 +44,12 @@ export function AuthProvider({ children }) {
       return null;
     }
 
-    if (activeToken.startsWith(DEMO_TOKEN_PREFIX)) {
-      const storedUser = readStoredUser() || mockData.demoAccount.user;
-      setUser(storedUser);
-      setIsDemoSession(true);
-      setIsLoading(false);
-      return storedUser;
-    }
-
     try {
       const response = await profileApi.getProfile();
       const fetchedUser = response?.data?.data?.user;
       if (fetchedUser) {
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(fetchedUser));
         setUser(fetchedUser);
-        setIsDemoSession(false);
       }
       return fetchedUser || null;
     } catch (error) {
@@ -101,9 +82,8 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(
     async ({ email, password }) => {
-      const normalizedEmail = email.trim().toLowerCase();
       try {
-        const response = await authApi.login({ email: normalizedEmail, password });
+        const response = await authApi.login({ email: email.trim().toLowerCase(), password });
         const payload = response?.data;
         const accessToken = payload?.data?.accessToken;
         const loggedUser = payload?.data?.user;
@@ -112,7 +92,7 @@ export function AuthProvider({ children }) {
           throw new Error('Respons login tidak lengkap.');
         }
 
-        persistSession(accessToken, loggedUser, false);
+        persistSession(accessToken, loggedUser);
         return {
           success: true,
           demoMode: false,
@@ -120,19 +100,6 @@ export function AuthProvider({ children }) {
           user: loggedUser,
         };
       } catch (error) {
-        const isDemoEmail = normalizedEmail === mockData.demoAccount.email;
-        if (isNetworkOrUnavailableError(error) && isDemoEmail) {
-          const demoToken = `${DEMO_TOKEN_PREFIX}${Date.now()}`;
-          const demoUser = { ...mockData.demoAccount.user };
-          persistSession(demoToken, demoUser, true);
-          return {
-            success: true,
-            demoMode: true,
-            message: 'Masuk menggunakan akun demo lokal (server API belum terhubung).',
-            user: demoUser,
-          };
-        }
-
         throw new Error(extractErrorMessage(error, 'Email atau kata sandi salah.'));
       }
     },
@@ -157,34 +124,15 @@ export function AuthProvider({ children }) {
           user: payload?.data?.user || null,
         };
       } catch (error) {
-        if (isNetworkOrUnavailableError(error)) {
-          const demoUser = {
-            id: Date.now(),
-            nama: trimmedName,
-            email: normalizedEmail,
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-          };
-          const demoToken = `${DEMO_TOKEN_PREFIX}${Date.now()}`;
-          persistSession(demoToken, demoUser, true);
-          return {
-            success: true,
-            demoMode: true,
-            autoLoggedIn: true,
-            message: 'Registrasi disimpan dalam mode demo lokal (server API belum terhubung).',
-            user: demoUser,
-          };
-        }
-
         throw new Error(extractErrorMessage(error, 'Gagal mendaftarkan akun baru.'));
       }
     },
-    [persistSession]
+    []
   );
 
   const logout = useCallback(async () => {
     const activeToken = localStorage.getItem(TOKEN_STORAGE_KEY);
-    if (activeToken && !activeToken.startsWith(DEMO_TOKEN_PREFIX)) {
+    if (activeToken) {
       try {
         await authApi.logout();
       } catch {
@@ -199,14 +147,14 @@ export function AuthProvider({ children }) {
   }, [clearSession]);
 
   const updateBasicProfile = useCallback(
-    ({ nama, domisili }) => {
+    async ({ nama, domisili }) => {
       if (!user) return null;
-      const updatedUser = {
-        ...user,
+      const response = await profileApi.updateProfile({
         nama: nama.trim(),
         domisili: domisili?.trim() || '',
-        updatedAt: new Date().toISOString(),
-      };
+      });
+      const updatedUser = response?.data?.data?.user;
+      if (!updatedUser) throw new Error('Respons pembaruan profil tidak lengkap.');
       localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(updatedUser));
       setUser(updatedUser);
       return updatedUser;
@@ -216,14 +164,6 @@ export function AuthProvider({ children }) {
 
   const changePassword = useCallback(
     async ({ currentPassword, newPassword, confirmNewPassword }) => {
-      if (isDemoSession) {
-        return {
-          success: true,
-          demoMode: true,
-          message: 'Kata sandi diperbarui pada sesi demo lokal.',
-        };
-      }
-
       try {
         const response = await profileApi.updatePassword({
           currentPassword,
@@ -242,7 +182,7 @@ export function AuthProvider({ children }) {
         throw new Error(extractErrorMessage(error, 'Gagal memperbarui kata sandi.'));
       }
     },
-    [isDemoSession]
+    []
   );
 
   const value = useMemo(
@@ -250,7 +190,6 @@ export function AuthProvider({ children }) {
       user,
       token,
       isLoading,
-      isDemoSession,
       isAuthenticated: Boolean(token && user),
       login,
       register,
@@ -263,7 +202,6 @@ export function AuthProvider({ children }) {
       user,
       token,
       isLoading,
-      isDemoSession,
       login,
       register,
       logout,

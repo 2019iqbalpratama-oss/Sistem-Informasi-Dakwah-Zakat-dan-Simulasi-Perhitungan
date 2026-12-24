@@ -3,10 +3,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, KeyRound, LogIn, Mail, Sparkles, User, UserPlus } from 'lucide-react';
 import BaseContainer from '../components/BaseContainer';
 import { useAuth } from '../hooks/useAuth';
-import mockData from '../data/mockData.json';
 import { useToast } from '../hooks/useToast';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DEMO_EMAIL = 'zahra@sakinahzakat.id';
+const DEMO_PASSWORD = 'Password123!';
 
 export default function LoginPage() {
   const [activeTab, setActiveTab] = useState('login');
@@ -37,13 +38,13 @@ export default function LoginPage() {
 
   const handleFillDemoAccount = () => {
     setActiveTab('login');
-    setEmail(mockData.demoAccount.email);
-    setPassword(mockData.demoAccount.password);
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
     setErrorMessage('');
     showToast({
       type: 'info',
       title: 'Akun Demo Diisi',
-      message: `Kredensial ${mockData.demoAccount.email} siap digunakan.`,
+      message: `Kredensial ${DEMO_EMAIL} siap digunakan.`,
     });
   };
 
@@ -118,7 +119,7 @@ export default function LoginPage() {
         <div className="border-b border-navy-light bg-navy px-6 py-7 text-cream sm:px-8">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-light px-3 py-1 text-xs font-semibold text-gold">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-light px-3 py-1 text-xs font-semibold text-gold-light">
                 <KeyRound className="h-3.5 w-3.5" />
                 Autentikasi Akun
               </span>

@@ -21,7 +21,6 @@ export default function ProfilePage() {
     user,
     isAuthenticated,
     isLoading,
-    isDemoSession,
     refreshProfile,
     updateBasicProfile,
     changePassword,
@@ -61,7 +60,7 @@ export default function ProfilePage() {
     return <Navigate to="/masuk" replace state={{ from: '/profil' }} />;
   }
 
-  const handleSaveBasicProfile = (event) => {
+  const handleSaveBasicProfile = async (event) => {
     event.preventDefault();
     if (nama.trim().length < 3) {
       showToast({
@@ -73,14 +72,23 @@ export default function ProfilePage() {
     }
 
     setSavingProfile(true);
-    updateBasicProfile({ nama, domisili });
-    setSavingProfile(false);
-
-    showToast({
-      type: 'success',
-      title: 'Profil Diperbarui',
-      message: 'Informasi dasar profil Anda telah disimpan di sesi lokal.',
-    });
+    try {
+      const updatedUser = await updateBasicProfile({ nama, domisili });
+      if (!updatedUser) throw new Error('Profil tidak dapat diperbarui.');
+      showToast({
+        type: 'success',
+        title: 'Profil Diperbarui',
+        message: 'Informasi dasar profil Anda telah disimpan.',
+      });
+    } catch (error) {
+      showToast({
+        type: 'error',
+        title: 'Gagal Memperbarui Profil',
+        message: error.message || 'Periksa koneksi API lalu coba lagi.',
+      });
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const handleChangePassword = async (event) => {
@@ -153,15 +161,9 @@ export default function ProfilePage() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl font-bold text-white">{user.nama}</h1>
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      isDemoSession
-                        ? 'bg-gold/20 text-gold'
-                        : 'bg-emerald-500/20 text-emerald-300'
-                    }`}
-                  >
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    {isDemoSession ? 'Sesi Demo Lokal' : 'Terautentikasi JWT'}
+                    Terautentikasi JWT
                   </span>
                 </div>
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-cream/80">

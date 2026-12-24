@@ -62,6 +62,7 @@ export const authApi = {
 
 export const profileApi = {
   getProfile: () => api.get('/profile'),
+  updateProfile: (payload) => api.put('/profile', payload),
   updatePassword: (payload) => api.put('/profile/password', payload),
 };
 
