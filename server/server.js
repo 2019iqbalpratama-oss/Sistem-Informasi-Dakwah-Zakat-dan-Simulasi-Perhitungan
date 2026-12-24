@@ -3,6 +3,7 @@ import app from './index.js';
 import { env } from './src/config/env.js';
 import pool, { warmUpDatabase as pingDatabase } from './src/config/database.js';
 import NisabModel from './src/models/NisabModel.js';
+import { assertProductionJwtSecret } from './src/utils/auth.js';
 
 export async function warmUpDatabase() {
   const durationMs = await pingDatabase();
@@ -12,6 +13,7 @@ export async function warmUpDatabase() {
 
 async function startServer() {
   try {
+    assertProductionJwtSecret();
     const { durationMs, acuan } = await warmUpDatabase();
     console.log(
       `[Database] Pool PostgreSQL siap (warm-up SELECT 1 dalam ${durationMs} ms) ` +

@@ -1,0 +1,398 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sakinah Zakat REST API",
+    "version": "2.0.0",
+    "description": "Dokumentasi resmi REST API Sakinah Zakat (Platform Dakwah Digital & Kalkulator Zakat Interaktif). Mengunci standar nisab BAZNAS RI & Fatwa MUI No. 3 Tahun 2003 (85 gr emas @ Rp1.400.000/gr = Rp119.000.000/thn atau Rp9.916.667/bln; fitrah 2,5 kg beras @ Rp15.000/kg = Rp37.500/jiwa) serta format respons standar { success, message, data }.",
+    "contact": {
+      "name": "Tim Backend Sakinah Zakat — Sultan Ghati"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/api/v1",
+      "description": "Server Pengembangan Lokal"
+    },
+    {
+      "url": "https://api.sakinah-zakat.example.com/api/v1",
+      "description": "Placeholder Server Produksi HTTPS (ganti dengan domain deploy publik)"
+    }
+  ],
+  "tags": [
+    { "name": "System", "description": "Kesehatan layanan & metadata dokumentasi API" },
+    { "name": "Auth", "description": "Registrasi, login, dan logout Bearer JWT (HS256)" },
+    { "name": "Profile", "description": "Manajemen profil & ganti kata sandi pengguna terautentikasi" },
+    { "name": "Edukasi", "description": "Katalog 5 artikel ensiklopedia fiqh zakat & 8 golongan mustahik" },
+    { "name": "Panduan", "description": "4 langkah tata cara, 5 bacaan niat, & 3 doa zakat beserta 8 path audio" },
+    { "name": "Kalkulator", "description": "Standar nisab BAZNAS & kalkulator zakat stateless presisi integer" },
+    { "name": "FAQ", "description": "22 FAQ kontemporer, pencarian hybrid GIN FTS, kategori, & 8 rujukan fiqh" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Token JWT algoritma HS256 yang diperoleh dari POST /api/v1/auth/login. Kirim melalui header Authorization: Bearer <token>."
+      }
+    },
+    "schemas": {
+      "StandardEnvelope": {
+        "type": "object",
+        "required": ["success", "message", "data"],
+        "properties": {
+          "success": { "type": "boolean" },
+          "message": { "type": "string" },
+          "data": { "type": "object", "nullable": true }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["success", "message", "data"],
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "message": { "type": "string" },
+          "data": { "type": "object", "nullable": true, "example": null }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Memeriksa status kesehatan server API dan konektivitas PostgreSQL",
+        "responses": {
+          "200": { "description": "Layanan dan database berjalan normal" },
+          "503": { "description": "Koneksi database tidak tersedia" }
+        }
+      }
+    },
+    "/docs": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Mengembalikan indeks metadata dokumentasi REST API & spesifikasi OpenAPI 3.0.3 (v2.0.0)",
+        "responses": {
+          "200": { "description": "Dokumentasi API Sakinah Zakat berhasil diambil" }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Mendaftarkan akun pengguna baru",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["nama", "email", "password"],
+                "properties": {
+                  "nama": { "type": "string", "minLength": 3, "example": "Ahmad Fauzi" },
+                  "email": { "type": "string", "format": "email", "example": "ahmad@example.com" },
+                  "password": { "type": "string", "minLength": 8, "example": "Password123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Registrasi akun berhasil" },
+          "400": { "description": "Data registrasi tidak valid" },
+          "409": { "description": "Email sudah terdaftar" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Autentikasi pengguna dan menghasilkan token Bearer JWT HS256",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "format": "email", "example": "zahra@sakinahzakat.id" },
+                  "password": { "type": "string", "example": "Password123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login berhasil dengan accessToken Bearer HS256" },
+          "401": { "description": "Email atau kata sandi salah" }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Mengakhiri sesi autentikasi pengguna saat ini (revocation/blacklist token)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Logout berhasil" },
+          "401": { "description": "Token tidak valid atau sudah kedaluwarsa" }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Mengambil informasi profil pengguna yang sedang login",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Data profil berhasil diambil" },
+          "401": { "description": "Autentikasi diperlukan" }
+        }
+      },
+      "put": {
+        "tags": ["Profile"],
+        "summary": "Memperbarui nama atau email profil pengguna terautentikasi",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nama": { "type": "string", "minLength": 3, "maxLength": 120 },
+                  "email": { "type": "string", "format": "email" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Data profil berhasil diperbarui" },
+          "400": { "description": "Data profil tidak valid" },
+          "401": { "description": "Autentikasi diperlukan" },
+          "409": { "description": "Email sudah terdaftar" }
+        }
+      }
+    },
+    "/profile/password": {
+      "put": {
+        "tags": ["Profile"],
+        "summary": "Mengubah kata sandi akun pengguna terautentikasi",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["currentPassword", "newPassword", "confirmNewPassword"],
+                "properties": {
+                  "currentPassword": { "type": "string" },
+                  "newPassword": { "type": "string", "minLength": 8 },
+                  "confirmNewPassword": { "type": "string", "minLength": 8 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Kata sandi berhasil diperbarui" },
+          "400": { "description": "Kata sandi saat ini salah atau konfirmasi tidak cocok" },
+          "401": { "description": "Autentikasi diperlukan" }
+        }
+      }
+    },
+    "/edukasi": {
+      "get": {
+        "tags": ["Edukasi"],
+        "summary": "Mengambil daftar 5 artikel ensiklopedia edukasi fiqh zakat (cached X-Cache)",
+        "parameters": [
+          {
+            "name": "kategori",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filter kategori edukasi (mis. Dasar Zakat, Zakat Fitrah, Zakat Maal, Zakat Penghasilan)"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Daftar materi edukasi berhasil diambil" }
+        }
+      }
+    },
+    "/edukasi/mustahik": {
+      "get": {
+        "tags": ["Edukasi"],
+        "summary": "Mengambil dalil utama QS. At-Taubah: 60 dan 8 golongan penerima zakat (mustahik)",
+        "responses": {
+          "200": { "description": "Daftar 8 golongan mustahik berhasil diambil" }
+        }
+      }
+    },
+    "/edukasi/{slug}": {
+      "get": {
+        "tags": ["Edukasi"],
+        "summary": "Mengambil detail lengkap satu artikel edukasi atau mustahik berdasarkan slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Detail materi edukasi berhasil diambil" },
+          "404": { "description": "Materi edukasi tidak ditemukan" }
+        }
+      }
+    },
+    "/panduan": {
+      "get": {
+        "tags": ["Panduan"],
+        "summary": "Mengambil daftar 12 item panduan zakat (4 tata cara, 5 niat, 3 doa) beserta grouping",
+        "parameters": [
+          {
+            "name": "jenis",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["tata_cara", "niat", "doa"] }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Daftar panduan zakat berhasil diambil" },
+          "400": { "description": "Parameter jenis tidak valid" }
+        }
+      }
+    },
+    "/panduan/niat": {
+      "get": {
+        "tags": ["Panduan"],
+        "summary": "Mengambil 5 bacaan niat zakat (Arab berharakat, Latin, terjemahan, & path audio)",
+        "responses": {
+          "200": { "description": "Daftar bacaan niat zakat berhasil diambil" }
+        }
+      }
+    },
+    "/panduan/doa": {
+      "get": {
+        "tags": ["Panduan"],
+        "summary": "Mengambil 3 bacaan doa zakat (muzaki, mustahik, & keberkahan nabawi) beserta path audio",
+        "responses": {
+          "200": { "description": "Daftar doa zakat berhasil diambil" }
+        }
+      }
+    },
+    "/panduan/{id}": {
+      "get": {
+        "tags": ["Panduan"],
+        "summary": "Mengambil detail satu item panduan/niat/doa berdasarkan ID integer positif",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "minimum": 1 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Detail panduan zakat berhasil diambil" },
+          "400": { "description": "Parameter id tidak valid" },
+          "404": { "description": "Panduan zakat tidak ditemukan" }
+        }
+      }
+    },
+    "/kalkulator/nisab": {
+      "get": {
+        "tags": ["Kalkulator"],
+        "summary": "Mengembalikan parameter standar nisab dan acuan harga aktif (BAZNAS RI & Fatwa MUI No. 3/2003)",
+        "responses": {
+          "200": { "description": "Standar nisab zakat berhasil diambil" }
+        }
+      }
+    },
+    "/kalkulator/hitung": {
+      "post": {
+        "tags": ["Kalkulator"],
+        "summary": "Menghitung kewajiban zakat (penghasilan, maal, emas, fitrah) secara stateless dengan pembulatan Math.round",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jenis"],
+                "properties": {
+                  "jenis": { "type": "string", "enum": ["penghasilan", "maal", "emas", "fitrah"] },
+                  "periode": { "type": "string", "enum": ["bulanan", "tahunan"], "default": "bulanan" },
+                  "pendapatan": { "type": "number", "minimum": 0 },
+                  "pengeluaran": { "type": "number", "minimum": 0 },
+                  "aset": { "type": "number", "minimum": 0 },
+                  "hutang": { "type": "number", "minimum": 0 },
+                  "haulTerpenuhi": { "type": "boolean" },
+                  "beratEmasGram": { "type": "number", "minimum": 0 },
+                  "jumlahJiwa": { "type": "integer", "minimum": 0 },
+                  "hargaEmas": { "type": "number", "exclusiveMinimum": 0 },
+                  "hargaBeras": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Perhitungan zakat berhasil dilakukan" },
+          "400": { "description": "Input perhitungan zakat tidak valid" },
+          "429": { "description": "Rate limit kalkulator terlampaui (60 req/menit)" }
+        }
+      }
+    },
+    "/faq": {
+      "get": {
+        "tags": ["FAQ"],
+        "summary": "Mengambil daftar 22 FAQ kontemporer zakat (4 kategori, opsional filter kategori & paginasi)",
+        "parameters": [
+          { "name": "kategori", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 100 } }
+        ],
+        "responses": {
+          "200": { "description": "Daftar FAQ zakat berhasil diambil" }
+        }
+      }
+    },
+    "/faq/search": {
+      "get": {
+        "tags": ["FAQ"],
+        "summary": "Mencari FAQ menggunakan hybrid ILIKE + PostgreSQL GIN Full-Text Search (case-insensitive)",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string", "minLength": 2 } },
+          { "name": "kategori", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Hasil pencarian FAQ berhasil diambil" },
+          "400": { "description": "Parameter pencarian q wajib diisi minimal 2 karakter" }
+        }
+      }
+    },
+    "/faq/kategori": {
+      "get": {
+        "tags": ["FAQ"],
+        "summary": "Mengambil daftar 4 kategori FAQ beserta jumlah pertanyaannya",
+        "responses": {
+          "200": { "description": "Daftar kategori FAQ berhasil diambil" }
+        }
+      }
+    },
+    "/faq/rujukan": {
+      "get": {
+        "tags": ["FAQ"],
+        "summary": "Mengambil daftar 8 rujukan kitab fiqh muktamad, Fatwa MUI, & regulasi resmi RI",
+        "responses": {
+          "200": { "description": "Daftar rujukan syariah berhasil diambil" }
+        }
+      }
+    }
+  }
+}
