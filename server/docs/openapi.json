@@ -14,8 +14,8 @@
       "description": "Server Pengembangan Lokal"
     },
     {
-      "url": "https://api.sakinah-zakat.example.com/api/v1",
-      "description": "Placeholder Server Produksi HTTPS (ganti dengan domain deploy publik)"
+      "url": "https://sakinah-zakat-api.vercel.app/api/v1",
+      "description": "Server Produksi HTTPS (Vercel Singapore + Neon PostgreSQL)"
     }
   ],
   "tags": [
