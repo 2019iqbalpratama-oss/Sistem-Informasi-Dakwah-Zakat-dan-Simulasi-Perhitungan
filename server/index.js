@@ -19,6 +19,7 @@ import edukasiRoutes from './src/routes/edukasiRoutes.js';
 import panduanRoutes from './src/routes/panduanRoutes.js';
 import kalkulatorRoutes from './src/routes/kalkulatorRoutes.js';
 import faqRoutes from './src/routes/faqRoutes.js';
+import docsRoutes from './src/routes/docsRoutes.js';
 
 const app = express();
 
@@ -93,6 +94,9 @@ app.use('/api/v1/kalkulator', kalkulatorRoutes);
 
 // Modul FAQ Kontemporer, Pencarian FTS & Rujukan Fiqh (Fase 4)
 app.use('/api/v1/faq', faqRoutes);
+
+// Modul Dokumentasi OpenAPI v2.0.0 (Fase 5 — Endpoint #20)
+app.use('/api/v1/docs', docsRoutes);
 
 // 404 & Global Error Handler
 app.use(notFoundHandler);

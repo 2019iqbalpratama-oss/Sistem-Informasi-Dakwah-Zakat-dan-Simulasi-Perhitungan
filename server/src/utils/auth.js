@@ -6,6 +6,37 @@ const scryptAsync = promisify(crypto.scrypt);
 const SCRYPT_KEYLEN = 64;
 const SCRYPT_OPTIONS = { N: 16384, r: 8, p: 1 };
 
+export const INSECURE_DEFAULT_JWT_SECRETS = new Set([
+  'dev_sakinah_zakat_jwt_secret_key_change_in_production',
+  'ganti_dengan_rahasia_jwt_minimal_32_karakter_acak',
+  'secret',
+  'changeme',
+]);
+
+export function assertProductionJwtSecret(
+  secret = process.env.JWT_SECRET || env.jwtSecret,
+  nodeEnv = process.env.NODE_ENV || env.nodeEnv
+) {
+  const normalizedSecret = typeof secret === 'string' ? secret.trim() : '';
+  const isDefaultOrWeak =
+    normalizedSecret.length < 32 ||
+    INSECURE_DEFAULT_JWT_SECRETS.has(normalizedSecret);
+
+  if (nodeEnv === 'production' && isDefaultOrWeak) {
+    throw new Error(
+      '[Security OWASP] JWT_SECRET wajib diisi dengan string acak minimal 32 karakter dan bukan nilai default saat NODE_ENV=production.'
+    );
+  }
+
+  if (nodeEnv !== 'test' && isDefaultOrWeak) {
+    console.warn(
+      '[Security Warning] JWT_SECRET masih menggunakan nilai default/pendek. Segera set JWT_SECRET acak (>= 32 karakter) sebelum deploy produksi.'
+    );
+  }
+
+  return true;
+}
+
 export async function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
   const derivedKey = await scryptAsync(password, salt, SCRYPT_KEYLEN, SCRYPT_OPTIONS);
@@ -70,7 +101,8 @@ export function signJwt(payload, options = {}) {
         ? env.jwtExpiresSeconds
         : 86400;
 
-  const secret = options.secret || env.jwtSecret;
+  const secret = options.secret || process.env.JWT_SECRET || env.jwtSecret;
+  assertProductionJwtSecret(secret, options.nodeEnv);
   const nowSec = Math.floor(Date.now() / 1000);
   const jti = crypto.randomUUID();
 
@@ -128,7 +160,8 @@ export function verifyJwt(token, options = {}) {
     throw new Error('Algoritma JWT tidak didukung');
   }
 
-  const secret = options.secret || env.jwtSecret;
+  const secret = options.secret || process.env.JWT_SECRET || env.jwtSecret;
+  assertProductionJwtSecret(secret, options.nodeEnv);
   const signingInput = `${encodedHeader}.${encodedPayload}`;
   const expectedSignature = crypto
     .createHmac('sha256', secret)

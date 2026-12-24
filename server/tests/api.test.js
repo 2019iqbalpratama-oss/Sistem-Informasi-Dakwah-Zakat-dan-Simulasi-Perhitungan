@@ -4,6 +4,7 @@ import request from 'supertest';
 import app from '../index.js';
 import pool from '../src/config/database.js';
 import { memoryCache } from '../src/utils/cache.js';
+import { assertProductionJwtSecret } from '../src/utils/auth.js';
 
 function assertStandardEnvelope(body) {
   const keys = Object.keys(body).sort();
@@ -13,7 +14,7 @@ function assertStandardEnvelope(body) {
   assert.ok(body.data === null || typeof body.data === 'object');
 }
 
-describe('Fase 0–4 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan, Kalkulator & FAQ FTS', () => {
+describe('Fase 0–5 — Integrasi API Lengkap (20 Endpoint, Hardening OWASP & OpenAPI v2.0.0)', () => {
   before(() => {
     memoryCache.clear();
   });
@@ -554,5 +555,126 @@ describe('Fase 0–4 — Integrasi API Sistem, Auth Demo, Edukasi, Panduan, Kalk
     assert.ok(kodes.includes('UU-23-2011'));
     assert.ok(kodes.includes('PMA-52-2014'));
     assert.ok(kodes.includes('KITAB-FIQH-ZAKAT-QARADHAWI'));
+  });
+
+  // =========================================================================
+  // FASE 5: OpenAPI v2.0.0 Docs, Hardening OWASP (Helmet, RateLimit, JWT Guard)
+  // =========================================================================
+  it('GET /api/v1/docs menyajikan OpenAPI 3.0.3 v2.0.0 lengkap 20 endpoint + bearerAuth & servers', async () => {
+    const res = await request(app).get('/api/v1/docs');
+    assert.equal(res.status, 200);
+    assertStandardEnvelope(res.body);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.data.version, '2.0.0');
+    assert.equal(res.body.data.openapiVersion, '3.0.3');
+    assert.equal(res.body.data.basePath, '/api/v1');
+    assert.equal(res.body.data.totalEndpoints, 20);
+    assert.ok(res.body.data.endpoints.length >= 20);
+
+    const spec = res.body.data.openapi;
+    assert.equal(spec.openapi, '3.0.3');
+    assert.equal(spec.info.version, '2.0.0');
+    assert.ok(spec.components?.securitySchemes?.bearerAuth?.scheme === 'bearer');
+    assert.ok(Array.isArray(spec.servers) && spec.servers.length >= 2);
+    assert.ok(spec.paths['/health']);
+    assert.ok(spec.paths['/auth/register']);
+    assert.ok(spec.paths['/auth/login']);
+    assert.ok(spec.paths['/auth/logout']);
+    assert.ok(spec.paths['/profile']?.get && spec.paths['/profile']?.put);
+    assert.ok(spec.paths['/profile/password']);
+    assert.ok(spec.paths['/edukasi'] && spec.paths['/edukasi/mustahik'] && spec.paths['/edukasi/{slug}']);
+    assert.ok(spec.paths['/panduan'] && spec.paths['/panduan/niat'] && spec.paths['/panduan/doa'] && spec.paths['/panduan/{id}']);
+    assert.ok(spec.paths['/kalkulator/nisab'] && spec.paths['/kalkulator/hitung']);
+    assert.ok(spec.paths['/faq'] && spec.paths['/faq/search'] && spec.paths['/faq/kategori'] && spec.paths['/faq/rujukan']);
+    assert.ok(spec.paths['/docs']);
+
+    const rawRes = await request(app).get('/api/v1/docs/openapi.json');
+    assert.equal(rawRes.status, 200);
+    assert.equal(rawRes.body.openapi, '3.0.3');
+    assert.equal(rawRes.body.info.version, '2.0.0');
+  });
+
+  it('Hardening OWASP: header Helmet (x-content-type-options), RateLimit header & penolakan JWT_SECRET default di production', async () => {
+    const res = await request(app).get('/api/v1/health');
+    assert.equal(res.status, 200);
+    assert.equal(res.headers['x-content-type-options'], 'nosniff');
+    assert.equal(res.headers['x-powered-by'], undefined);
+    assert.ok(res.headers['ratelimit'] || res.headers['ratelimit-limit']);
+
+    assert.throws(
+      () =>
+        assertProductionJwtSecret(
+          'dev_sakinah_zakat_jwt_secret_key_change_in_production',
+          'production'
+        ),
+      /JWT_SECRET/
+    );
+
+    assert.throws(
+      () => assertProductionJwtSecret('terlalu-pendek', 'production'),
+      /JWT_SECRET/
+    );
+
+    assert.equal(
+      assertProductionJwtSecret(
+        'prod_random_secure_secret_key_with_more_than_32_characters_2026',
+        'production'
+      ),
+      true
+    );
+  });
+
+  it('Alur lengkap Auth + Profil JWT Fase 5 (register -> login -> get/put profile -> put password -> logout -> 401)', async () => {
+    const testEmail = `smoke.fase5.${Date.now()}@example.com`;
+    try {
+      const regRes = await request(app).post('/api/v1/auth/register').send({
+        nama: 'Smoke Test Fase 5',
+        email: testEmail,
+        password: 'Password123!',
+      });
+      assert.equal(regRes.status, 201);
+
+      const loginRes = await request(app).post('/api/v1/auth/login').send({
+        email: testEmail,
+        password: 'Password123!',
+      });
+      assert.equal(loginRes.status, 200);
+      const token = loginRes.body.data.accessToken;
+
+      const getRes = await request(app)
+        .get('/api/v1/profile')
+        .set('Authorization', `Bearer ${token}`);
+      assert.equal(getRes.status, 200);
+      assert.equal(getRes.body.data.user.email, testEmail);
+
+      const putRes = await request(app)
+        .put('/api/v1/profile')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ nama: 'Smoke Test Fase 5 Updated' });
+      assert.equal(putRes.status, 200);
+      assert.equal(putRes.body.data.user.nama, 'Smoke Test Fase 5 Updated');
+
+      const pwdRes = await request(app)
+        .put('/api/v1/profile/password')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+          currentPassword: 'Password123!',
+          newPassword: 'PasswordBaru456!',
+          confirmNewPassword: 'PasswordBaru456!',
+        });
+      assert.equal(pwdRes.status, 200);
+
+      const logoutRes = await request(app)
+        .post('/api/v1/auth/logout')
+        .set('Authorization', `Bearer ${token}`);
+      assert.equal(logoutRes.status, 200);
+
+      const revokedRes = await request(app)
+        .get('/api/v1/profile')
+        .set('Authorization', `Bearer ${token}`);
+      assert.equal(revokedRes.status, 401);
+    } finally {
+      await pool.query('DELETE FROM users WHERE email = $1', [testEmail]);
+    }
   });
 });
