@@ -65,7 +65,7 @@ function BrandLogo() {
 
 export default function MainLayout({ children }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { user, isAuthenticated, isDemoSession, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { showToast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
@@ -172,11 +172,6 @@ export default function MainLayout({ children }) {
                     {getInitials(user.nama)}
                   </span>
                   <span className="hidden max-w-[130px] truncate sm:inline">{user.nama}</span>
-                  {isDemoSession && (
-                    <span className="hidden rounded-md bg-gold-soft px-1.5 py-0.5 text-[10px] font-semibold text-gold md:inline">
-                      Demo
-                    </span>
-                  )}
                 </Link>
                 <button
                   type="button"
@@ -254,7 +249,7 @@ export default function MainLayout({ children }) {
                         <>
                           <Icon
                             className={`mt-0.5 h-5 w-5 shrink-0 ${
-                              isActive ? 'text-gold' : 'text-sapphire'
+                              isActive ? 'text-gold-light' : 'text-sapphire'
                             }`}
                           />
                           <div>
@@ -362,7 +357,7 @@ export default function MainLayout({ children }) {
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-light ring-1 ring-gold/40">
-                  <span className="text-sm font-bold text-gold">SZ</span>
+                  <span className="text-sm font-bold text-gold-light">SZ</span>
                 </div>
                 <div>
                   <p className="text-base font-bold text-white">Sakinah Zakat</p>
@@ -373,13 +368,13 @@ export default function MainLayout({ children }) {
                 Membantu umat Islam memahami hukum zakat, melafalkan niat dan doa dengan benar,
                 serta menghitung kewajiban zakat secara akurat dan transparan.
               </p>
-              <p className="font-arabic text-right text-lg text-gold" lang="ar">
+              <p className="font-arabic text-right text-lg text-gold-light" dir="rtl" lang="ar">
                 بَارَكَ اللَّهُ فِيكُمْ وَفِي أَمْوَالِكُمْ
               </p>
             </div>
 
             <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-gold">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-gold-light">
                 Navigasi Utama
               </h2>
               <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
@@ -397,7 +392,7 @@ export default function MainLayout({ children }) {
             </div>
 
             <div className="space-y-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-gold">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-gold-light">
                 Rujukan Syariah Terkunci
               </h2>
               <div className="rounded-xl border border-navy-light bg-navy-light/50 p-4 text-xs leading-relaxed text-cream/85">
@@ -412,7 +407,7 @@ export default function MainLayout({ children }) {
 
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-navy-light pt-6 text-xs text-cream/70 sm:flex-row">
             <p>&copy; {new Date().getFullYear()} Sakinah Zakat. Dikembangkan untuk edukasi dan dakwah zakat.</p>
-            <Link to="/tentang" className="text-gold hover:underline">
+            <Link to="/tentang" className="text-gold-light hover:underline">
               Lihat Status Layanan API &amp; Tim Pengembang
             </Link>
           </div>

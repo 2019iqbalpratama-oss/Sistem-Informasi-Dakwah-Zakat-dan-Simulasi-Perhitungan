@@ -27,7 +27,7 @@ export default function DalilCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
-            isNavy ? 'bg-navy text-gold' : 'bg-sapphire-soft text-sapphire'
+            isNavy ? 'bg-navy text-gold-light' : 'bg-sapphire-soft text-sapphire'
           }`}
         >
           <BookMarked className="h-3.5 w-3.5 shrink-0" />
@@ -37,7 +37,7 @@ export default function DalilCard({
         {sumber && (
           <span
             className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
-              isNavy ? 'bg-gold/15 text-gold' : 'bg-gold-soft text-gold'
+              isNavy ? 'bg-gold/15 text-gold-light' : 'bg-gold-soft text-gold'
             }`}
           >
             {sumber}
@@ -50,7 +50,7 @@ export default function DalilCard({
           dir="rtl"
           lang="ar"
           className={`font-arabic mt-4 text-right text-xl sm:text-2xl ${
-            isNavy ? 'text-gold' : 'text-navy'
+            isNavy ? 'text-gold-light' : 'text-navy'
           }`}
         >
           {arab}

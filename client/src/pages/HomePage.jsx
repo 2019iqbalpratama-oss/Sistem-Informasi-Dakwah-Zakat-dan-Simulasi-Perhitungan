@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,8 +14,15 @@ import {
 } from 'lucide-react';
 import BaseContainer from '../components/BaseContainer';
 import DalilCard from '../components/DalilCard';
-import mockData from '../data/mockData.json';
 import { useAuth } from '../hooks/useAuth';
+import { extractErrorMessage, kalkulatorApi } from '../services/api';
+import {
+  DEFAULT_HARGA_BERAS,
+  DEFAULT_HARGA_EMAS,
+  FITRAH_BERAS_KG,
+  FITRAH_BERAS_LITER,
+  NISAB_EMAS_GRAM,
+} from '../utils/zakatFormula';
 import { formatRupiah } from '../utils/formatters';
 
 const SERVICE_PILLARS = [
@@ -74,7 +82,44 @@ const QUICK_ACCESS_CARDS = [
 
 export default function HomePage() {
   const { isAuthenticated, user } = useAuth();
-  const { emas, fitrah } = mockData.nisab;
+  const [reference, setReference] = useState({
+    hargaEmas: DEFAULT_HARGA_EMAS,
+    hargaBeras: DEFAULT_HARGA_BERAS,
+  });
+  const [referenceError, setReferenceError] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadReference() {
+      try {
+        const response = await kalkulatorApi.getNisab();
+        const payload = response?.data?.data || {};
+        const hargaEmas = Number(payload.emas?.hargaPerGram ?? payload.harga_emas_per_gram);
+        const hargaBeras = Number(payload.fitrah?.hargaBerasPerKg ?? payload.harga_beras_per_kg);
+        if (isMounted) {
+          setReference((current) => ({
+            hargaEmas: Number.isFinite(hargaEmas) && hargaEmas > 0 ? hargaEmas : current.hargaEmas,
+            hargaBeras: Number.isFinite(hargaBeras) && hargaBeras > 0 ? hargaBeras : current.hargaBeras,
+          }));
+          setReferenceError('');
+        }
+      } catch (error) {
+        if (isMounted) {
+          setReferenceError(extractErrorMessage(error, 'Acuan live belum dapat dimuat.'));
+        }
+      }
+    }
+
+    loadReference();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const nisabTahunan = NISAB_EMAS_GRAM * reference.hargaEmas;
+  const nisabBulanan = Math.round(nisabTahunan / 12);
+  const nominalPerJiwa = Math.round(reference.hargaBeras * FITRAH_BERAS_KG);
 
   return (
     <BaseContainer className="py-6 sm:py-10 lg:py-12">
@@ -83,7 +128,7 @@ export default function HomePage() {
         <section className="relative overflow-hidden rounded-3xl border border-navy-light bg-navy p-5 text-cream shadow-xl sm:p-10 lg:p-12">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold-light">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                 Standar BAZNAS RI &amp; Fatwa MUI No. 3/2003
               </span>
@@ -108,7 +153,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   to="/kalkulator"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/15 px-5 py-3 text-sm font-semibold text-gold transition hover:bg-gold hover:text-navy"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/15 px-5 py-3 text-sm font-semibold text-gold-light transition hover:bg-gold hover:text-white"
                 >
                   <Calculator className="h-4 w-4" />
                   Buka Kalkulator Zakat
@@ -117,7 +162,7 @@ export default function HomePage() {
                   to={isAuthenticated ? '/profil' : '/masuk'}
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-cream/25 bg-navy-light/70 px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy-light"
                 >
-                  <UserCheck className="h-4 w-4 text-gold" />
+                  <UserCheck className="h-4 w-4 text-gold-light" />
                   {isAuthenticated && user ? `Profil (${user.nama})` : 'Masuk Akun'}
                 </Link>
               </div>
@@ -162,7 +207,7 @@ export default function HomePage() {
                   className="rounded-2xl border border-cream-dark bg-cream-soft p-6 shadow-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold-light">
                       <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-xs font-extrabold tracking-widest text-sapphire">
@@ -202,17 +247,17 @@ export default function HomePage() {
             <div className="rounded-2xl border border-cream-dark bg-white p-4">
               <p className="text-xs font-semibold text-navy-muted">Nisab Tahunan (85 gr Emas)</p>
               <p className="mt-1.5 text-xl font-extrabold text-navy">
-                {formatRupiah(emas.nisabTahunan)}
+                {formatRupiah(nisabTahunan)}
               </p>
               <p className="mt-1 text-xs text-navy-muted">
-                Acuan emas {formatRupiah(emas.hargaPerGram)}/gram
+                Acuan emas {formatRupiah(reference.hargaEmas)}/gram
               </p>
             </div>
 
             <div className="rounded-2xl border border-cream-dark bg-white p-4">
               <p className="text-xs font-semibold text-navy-muted">Nisab Bulanan (Penghasilan)</p>
               <p className="mt-1.5 text-xl font-extrabold text-navy">
-                {formatRupiah(emas.nisabBulanan)}
+                {formatRupiah(nisabBulanan)}
               </p>
               <p className="mt-1 text-xs text-navy-muted">Setara 1/12 nisab tahunan</p>
             </div>
@@ -226,13 +271,18 @@ export default function HomePage() {
             <div className="rounded-2xl border border-cream-dark bg-white p-4">
               <p className="text-xs font-semibold text-navy-muted">Zakat Fitrah per Jiwa</p>
               <p className="mt-1.5 text-xl font-extrabold text-navy">
-                {formatRupiah(fitrah.nominalPerJiwa)}
+                {formatRupiah(nominalPerJiwa)}
               </p>
               <p className="mt-1 text-xs text-navy-muted">
-                Setara {fitrah.takaranKg} kg / {fitrah.takaranLiter} liter beras
+                Setara {FITRAH_BERAS_KG} kg / {FITRAH_BERAS_LITER} liter beras
               </p>
             </div>
           </div>
+          {referenceError && (
+            <p className="mt-4 text-xs text-navy-muted" role="status">
+              Harga live belum tersedia; ringkasan memakai acuan standar. {referenceError}
+            </p>
+          )}
         </section>
 
         {/* Kartu Quick-Access Layanan */}

@@ -339,11 +339,11 @@ export default function KalkulatorPage() {
       <div className="space-y-6">
         <section className="rounded-3xl bg-navy p-6 text-white shadow-lg sm:p-8">
           <div className="flex items-start gap-4">
-            <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-gold sm:flex">
+            <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-gold-light sm:flex">
               <Scale className="h-6 w-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-light">
                 Simulasi zakat interaktif
               </p>
               <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Kalkulator Zakat</h1>

@@ -4,13 +4,11 @@ import {
   AlertCircle,
   ArrowLeft,
   BookOpen,
-  DatabaseBackup,
   FileSearch,
   RefreshCw,
 } from 'lucide-react';
 import BaseContainer from '../components/BaseContainer';
 import DalilCard from '../components/DalilCard';
-import mockData from '../data/mockData.json';
 import { edukasiApi, extractErrorMessage, isNetworkOrUnavailableError } from '../services/api';
 
 function DetailSkeleton() {
@@ -35,25 +33,17 @@ function DetailSkeleton() {
   );
 }
 
-function findOfflineArticle(slug) {
-  const fromArticles = mockData.edukasi.items.find((item) => item.slug === slug);
-  if (fromArticles) return fromArticles;
-  return mockData.edukasi.mustahik.items.find((item) => item.slug === slug) || null;
-}
-
 export default function EdukasiDetailPage() {
   const { slug } = useParams();
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [usingOffline, setUsingOffline] = useState(false);
 
   const fetchDetail = useCallback(async () => {
     setLoading(true);
     setNotFound(false);
     setErrorMessage('');
-    setUsingOffline(false);
 
     try {
       const response = await edukasiApi.getBySlug(slug);
@@ -83,16 +73,6 @@ export default function EdukasiDetailPage() {
   useEffect(() => {
     fetchDetail();
   }, [fetchDetail]);
-
-  const offlineMatch = findOfflineArticle(slug);
-
-  const handleLoadOffline = () => {
-    if (!offlineMatch) return;
-    setArticle(offlineMatch);
-    setErrorMessage('');
-    setNotFound(false);
-    setUsingOffline(true);
-  };
 
   return (
     <BaseContainer size="narrow" className="py-6 sm:py-10 lg:py-12">
@@ -133,36 +113,12 @@ export default function EdukasiDetailPage() {
               <RefreshCw className="h-4 w-4" />
               Coba Lagi
             </button>
-            {offlineMatch && (
-              <button
-                type="button"
-                onClick={handleLoadOffline}
-                className="inline-flex items-center gap-2 rounded-xl border border-cream-dark bg-white px-4 py-2.5 text-sm font-semibold text-navy transition hover:bg-cream"
-              >
-                <DatabaseBackup className="h-4 w-4 text-gold" />
-                Baca Data Cadangan Lokal
-              </button>
-            )}
           </div>
         </div>
       )}
 
       {!loading && !notFound && !errorMessage && article && (
         <article className="space-y-6 rounded-3xl border border-cream-dark bg-cream-soft p-5 shadow-sm sm:p-10">
-          {usingOffline && (
-            <div className="flex flex-col justify-between gap-2 rounded-2xl border border-gold/40 bg-gold-soft px-4 py-3 text-xs text-navy sm:flex-row sm:items-center">
-              <span>Menampilkan materi dari cadangan lokal karena server API belum aktif.</span>
-              <button
-                type="button"
-                onClick={fetchDetail}
-                className="inline-flex items-center gap-1 font-semibold text-sapphire hover:underline"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                Coba Lagi
-              </button>
-            </div>
-          )}
-
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sapphire-soft px-3 py-1 text-xs font-semibold text-sapphire">
               <BookOpen className="h-3.5 w-3.5" />

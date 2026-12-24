@@ -9,10 +9,28 @@ import {
   Users,
 } from 'lucide-react';
 import BaseContainer from '../components/BaseContainer';
-import mockData from '../data/mockData.json';
 import { useToast } from '../hooks/useToast';
 import { API_BASE_URL, extractErrorMessage, systemApi } from '../services/api';
 import { formatRupiah, formatTanggalIndonesia } from '../utils/formatters';
+import {
+  DEFAULT_HARGA_BERAS,
+  DEFAULT_HARGA_EMAS,
+  FITRAH_BERAS_KG,
+  FITRAH_BERAS_LITER,
+  NISAB_EMAS_GRAM,
+} from '../utils/zakatFormula';
+
+const emas = {
+  nisabGram: NISAB_EMAS_GRAM,
+  hargaPerGram: DEFAULT_HARGA_EMAS,
+  nisabTahunan: NISAB_EMAS_GRAM * DEFAULT_HARGA_EMAS,
+  nisabBulanan: Math.round((NISAB_EMAS_GRAM * DEFAULT_HARGA_EMAS) / 12),
+};
+const fitrah = {
+  takaranKg: FITRAH_BERAS_KG,
+  takaranLiter: FITRAH_BERAS_LITER,
+  nominalPerJiwa: Math.round(FITRAH_BERAS_KG * DEFAULT_HARGA_BERAS),
+};
 
 const TEAM_MEMBERS = [
   { name: 'Iqbal Pratama Taufiq', role: 'Project Manager, Lead Architect, QA & Documentation' },
@@ -27,7 +45,7 @@ export default function AboutPage() {
     loading: true,
     online: false,
     message: 'Memeriksa koneksi ke layanan API...',
-    data: mockData.healthFallback,
+    data: null,
   });
 
   const { showToast } = useToast();
@@ -38,7 +56,7 @@ export default function AboutPage() {
       try {
         const response = await systemApi.getHealth();
         const payload = response?.data;
-        const nextData = payload?.data || mockData.healthFallback;
+        const nextData = payload?.data || null;
         const isOk = Boolean(payload?.success && nextData?.status === 'ok');
 
         setHealthState({
@@ -58,16 +76,13 @@ export default function AboutPage() {
       } catch (error) {
         const errMessage = extractErrorMessage(
           error,
-          'Server API belum terhubung. Menggunakan mode cadangan paralel frontend.'
+          'Server API belum terhubung.'
         );
         setHealthState({
           loading: false,
           online: false,
           message: errMessage,
-          data: {
-            ...mockData.healthFallback,
-            timestamp: new Date().toISOString(),
-          },
+          data: null,
         });
 
         if (notifyOnDone) {
@@ -86,14 +101,12 @@ export default function AboutPage() {
     checkHealth(false);
   }, [checkHealth]);
 
-  const { emas, fitrah } = mockData.nisab;
-
   return (
     <BaseContainer className="py-8 sm:py-12">
       <div className="space-y-8">
         {/* Hero Tentang */}
         <section className="rounded-3xl border border-navy-light bg-navy p-6 text-cream shadow-lg sm:p-10">
-          <span className="inline-flex items-center gap-2 rounded-full bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold">
+          <span className="inline-flex items-center gap-2 rounded-full bg-navy-light px-3.5 py-1 text-xs font-semibold text-gold-light">
             Tentang Platform
           </span>
           <h1 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
@@ -153,7 +166,7 @@ export default function AboutPage() {
                   healthState.online ? 'text-emerald-700' : 'text-amber-700'
                 }`}
               >
-                {healthState.loading ? 'Memeriksa...' : healthState.online ? 'Online (OK)' : 'Offline (Fallback)'}
+                {healthState.loading ? 'Memeriksa...' : healthState.online ? 'Online (OK)' : 'Offline'}
               </p>
             </div>
 
@@ -172,7 +185,7 @@ export default function AboutPage() {
                 Versi Kontrak API
               </p>
               <p className="mt-2 text-lg font-bold text-navy">
-                v{healthState.data?.version || '1.0.0'}
+                {healthState.data?.version ? `v${healthState.data.version}` : 'Belum tersedia'}
               </p>
             </div>
 
